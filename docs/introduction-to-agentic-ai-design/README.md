@@ -16,7 +16,9 @@
 
 ## Quick recap
 
-[Open the Agentic AI Core Concepts Week 7 recap](resources/agentic_ai_core_concepts_week7_recap%20%282%29.html) in your browser for a concise review of this topic.
+[Open the Agentic AI Core Concepts Week 7 recap in your browser](https://raw.githack.com/aknagirm/Agentic-AI-Learning-Lab/main/docs/introduction-to-agentic-ai-design/resources/agentic_ai_core_concepts_week7_recap%20%282%29.html) for a concise review of this topic.
+
+[View or download the HTML source](resources/agentic_ai_core_concepts_week7_recap%20%282%29.html).
 
 ## Supporting materials
 
