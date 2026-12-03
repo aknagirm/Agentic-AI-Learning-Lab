@@ -1,0 +1,13 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local IDE/tool state
+.codesight/
+
+# Local credentials
+DualLens_Analytics/config.json
+.env
+.env.*
+!.env.example
