@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Week 7 Recap - Core Concepts of Agentic AI</title>
+<style>
+  :root{
+    --navy:#0b2d5c; --blue:#1b5fc4; --blue2:#3b82f6; --sky:#e8f1fe;
+    --ink:#1b2430; --muted:#5d6b7e; --line:#e2e8f2; --cardline:#edf1f8;
+    --bg:#f6f9fe; --white:#fff;
+    --green:#15803d; --green-bg:#e9f8ef; --green-line:#bfe6cd;
+    --amber:#9a6700; --amber-bg:#fff6e0; --amber-line:#f3dca0;
+    --red:#c0362c; --red-bg:#fdecea; --red-line:#f5c7c1;
+    --purple:#6d28d9; --purple-bg:#f1ecfe;
+    --teal:#0f766e; --teal-bg:#e3f6f3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  .wrap{width:80%;max-width:1480px;margin:0 auto;padding:0}
+  @media(max-width:820px){.wrap{width:92%}}
+
+  header.hero{background:linear-gradient(115deg,#0b2d5c 0%,#1b5fc4 60%,#3b82f6 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{display:flex;flex-direction:column;gap:6px}
+  .hero .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:700}
+  .hero h1{margin:0;font-size:27px;letter-spacing:.2px}
+  .hero p{margin:2px 0 0;opacity:.92;font-size:14px;max-width:76ch}
+
+  .tabbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,45,92,.05)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+  .tabs::-webkit-scrollbar{height:6px}
+  .tabs::-webkit-scrollbar-thumb{background:#cbd6ea;border-radius:9px}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab:hover{border-color:#b9ccec;color:var(--blue)}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .n{font-size:11px;opacity:.7}
+
+  main{padding:22px 0 50px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .deckbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    padding:2px 9px;border-radius:6px;margin-bottom:8px;margin-right:5px}
+  .d1{background:var(--sky);color:var(--blue)}
+  .d2{background:var(--teal-bg);color:var(--teal)}
+  .d3{background:var(--purple-bg);color:var(--purple)}
+  .phead{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+  .phead .ico{font-size:24px}
+  .phead h2{margin:0;font-size:22px;color:var(--navy)}
+  .pintro{color:var(--muted);font-size:14px;margin:4px 0 16px;max-width:98ch}
+
+  h3{font-size:14px;color:var(--navy);margin:0 0 7px;font-weight:700;letter-spacing:.2px}
+  p{margin:5px 0}
+  b{color:var(--navy)}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:#eef2fb;color:#234;padding:1px 5px;border-radius:5px}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:var(--white);border:1px solid var(--cardline);border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(11,45,92,.04)}
+  .card.b{border-left:4px solid var(--blue)}
+  .card.g{border-left:4px solid var(--green)}
+  .card.a{border-left:4px solid var(--amber)}
+  .card.r{border-left:4px solid var(--red)}
+  .card.p{border-left:4px solid var(--purple)}
+  .card.t{border-left:4px solid var(--teal)}
+  .card ul{margin:5px 0 0;padding-left:17px}
+  .card li{margin:2px 0;font-size:13px}
+  .mini{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .take{border-radius:11px;padding:11px 15px;margin:16px 0 0;font-size:13.5px;background:var(--green-bg);border:1px solid var(--green-line);color:#15502f}
+  .take b{color:#0e3d22}
+  .take.blue{background:var(--sky);border-color:#cfe0fb;color:#17365f}.take.blue b{color:var(--navy)}
+  .take.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6b4a00}.take.warn b{color:#6b4a00}
+  .take.red{background:var(--red-bg);border-color:var(--red-line);color:#8a271f}.take.red b{color:#8a271f}
+  .take.navy{background:var(--navy);border-color:var(--navy);color:#eaf1fb}.take.navy b{color:#fff}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+  .chip{background:var(--sky);color:var(--blue);border:1px solid #cfe0fb;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+  .chip.g{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+  .chip.a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .chip.r{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .node{background:var(--sky);border:1px solid #cfe0fb;border-radius:10px;padding:8px 13px;font-weight:600;color:var(--navy);font-size:13px;text-align:center}
+  .node.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.g{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+  .arw{color:var(--blue);font-weight:800}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0}
+  @media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
+  .era{background:#fff;border:1px solid var(--cardline);border-radius:11px;padding:11px 13px;border-top:3px solid var(--blue)}
+  .era .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:5px}
+  .era strong{display:block;color:var(--navy);font-size:13.5px}
+  .era .yr{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  .era small{color:#3a4656;font-size:12.5px;line-height:1.4;display:block}
+  .era .wall{margin-top:6px;font-size:11.5px;color:var(--red);font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:4px 0;font-size:12.5px}
+  td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#f7fafe}
+
+  .quote{background:var(--navy);color:#eaf1fb;border-radius:12px;padding:14px 18px;font-style:italic;font-size:15px;font-weight:600;margin:6px 0}
+
+  footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">Weekly Recap</span>
+    <h1>Core Concepts of Agentic AI Systems</h1>
+    <p>From the history of AI to the formal definition of an agent, the PEAS framework, environment properties, agent architectures, the human factor, the ReAct loop, and building cyclical agents with LangGraph. Click a tab to jump to a theme.</p>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="t1"><span class="n">01</span>History of AI</button>
+      <button class="tab" data-t="t2"><span class="n">02</span>What Is an Agent &amp; PEAS</button>
+      <button class="tab" data-t="t3"><span class="n">03</span>Agency &amp; Rationality</button>
+      <button class="tab" data-t="t4"><span class="n">04</span>Environments</button>
+      <button class="tab" data-t="t5"><span class="n">05</span>Agent Architectures</button>
+      <button class="tab" data-t="t6"><span class="n">06</span>The Human Factor</button>
+      <button class="tab" data-t="t7"><span class="n">07</span>ReAct &amp; Frameworks</button>
+      <button class="tab" data-t="t8"><span class="n">08</span>Chains to Graphs: LangGraph</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<!-- ===== TAB 1 : HISTORY ===== -->
+<section class="panel active" id="t1">
+  <span class="deckbadge d1">Introduction to Agentic AI</span>
+  <div class="phead"><span class="ico">🕰️</span><h2>The Quest for Intelligence</h2></div>
+  <p class="pintro">To understand where we're going, we must understand where we've been. Each era built on the last, hitting a fundamental wall that drove the next breakthrough. Agentic AI is the logical next step in this decades-long quest.</p>
+
+  <div class="timeline">
+    <div class="era"><span class="n">1</span><strong>Symbolic AI (GOFAI)</strong><div class="yr">1950s-80s</div><small>Programmed logic and rule-based systems. The vision: write down all rules of human thought, encode facts in formal symbolic language, recreate a mind through logic.</small><div class="wall">⚠ Wall: Brittleness</div></div>
+    <div class="era"><span class="n">2</span><strong>Machine Learning</strong><div class="yr">1990s-2010s</div><small>The statistical revolution of learned patterns. Flipped the philosophy: show examples instead of rules, learn statistical patterns, moving from logic to probability.</small><div class="wall">⚠ Wall: Narrowness</div></div>
+    <div class="era"><span class="n">3</span><strong>Foundation Models</strong><div class="yr">2017-Present</div><small>The age of scale with powerful reasoning engines. Kicked off by the transformer (2017): planetary-scale datasets, LLMs, general capabilities, learned grammar, facts and reasoning.</small><div class="wall">⚠ Wall: Passivity</div></div>
+    <div class="era"><span class="n">4</span><strong>Agentic AI</strong><div class="yr">Now</div><small>The logical next step. Solves passivity - the bridge from knowing to <i>doing</i>: AI that can understand goals, make plans, and take actions in the world.</small></div>
+  </div>
+
+  <h3 style="margin-top:16px">Each era's wall</h3>
+  <div class="grid g3">
+    <div class="card r"><h3>Brittleness (Symbolic AI)</h3>Expert systems (knowledge engineers interviewed experts; IF-THEN rule bases like MYCIN with 600 rules) were perfect on the "happy path" but shattered with unexpected input - no capacity for novelty, couldn't reason from first principles, couldn't learn from mistakes.</div>
+    <div class="card r"><h3>Narrowness (ML)</h3>ML models became "idiot savants": superhuman at one narrow task (spam filters, recommendations, image recognition) but with no general understanding, no common-sense reasoning, unable to transfer knowledge. They learned patterns but didn't learn to think.</div>
+    <div class="card r"><h3>Passivity (Foundation Models)</h3>An LLM by itself is a "brain in a vat" - a passive tool with no goals of its own, no memory beyond the current conversation, and no way to interact with the outside world.</div>
+  </div>
+  <div class="take blue"><b>Takeaway:</b> The shift is from AI as a passive tool toward AI as a proactive partner that can understand goals, make plans, and take actions. Passivity is precisely what Agentic AI is designed to solve.</div>
+</section>
+
+<!-- ===== TAB 2 : WHAT IS AN AGENT & PEAS ===== -->
+<section class="panel" id="t2">
+  <span class="deckbadge d1">Introduction</span><span class="deckbadge d2">Core Agent Concepts</span>
+  <div class="phead"><span class="ico">🤖</span><h2>What Is an Agent? The PEAS Framework</h2></div>
+  <div class="quote">"An agent is anything that can be viewed as perceiving its environment through sensors and acting upon that environment through actuators." - Russell &amp; Norvig</div>
+  <p class="pintro">This definition is powerful because it's so broad: it defines an agent by what it <i>does</i>, not what it <i>is</i> - from a simple thermostat to a complex self-driving car. Before writing a single line of agent code, designers must precisely define the task and environment. PEAS is the formal tool for that.</p>
+
+  <div class="grid g4">
+    <div class="card b"><h3>P - Performance Measure</h3>How do we define success? The rubric for a job well done. It's the objective, external, measurable criterion - it evaluates the state of the <b>environment</b>, not the agent's internal actions (measure a vacuum by dirt removed, not times the motor ran).</div>
+    <div class="card b"><h3>E - Environment</h3>What world does the agent live in, and what are its rules? Everything external to the agent - a Mars rover's terrain, a software agent's file system/APIs/DOM, a game's board/pieces/rules.</div>
+    <div class="card b"><h3>A - Actuators</h3>What can the agent actually do - its "hands"? The agent's "muscles" that enact change: a car's steering/accelerator/brakes, a robot's motors, software functions that write files or call APIs. This defines its entire capacity for action.</div>
+    <div class="card b"><h3>S - Sensors</h3>What can the agent perceive - its "eyes and ears"? What it can't sense, it can't know about. The observation returned from an actuator often becomes the next perception for the sensor.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Worked examples</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Component</th><th>Automated Taxi</th><th>Medical Diagnosis Agent</th></tr>
+    <tr><td>Performance</td><td>Safety, speed, legality, comfort, maximizing profit</td><td>Patient health (correct diagnosis, effective treatment), minimizing costs, avoiding legal liability</td></tr>
+    <tr><td>Environment</td><td>Roads, traffic, pedestrians, customers, weather</td><td>Patient, hospital staff, medical records database, laboratory equipment</td></tr>
+    <tr><td>Actuators</td><td>Steering, accelerator, brake, signal, horn, display</td><td>Displaying questions on screen, recommending tests, outputting a diagnosis, suggesting treatments</td></tr>
+    <tr><td>Sensors</td><td>Cameras, LiDAR, GPS, accelerometer, engine sensors, keyboard</td><td>Keyboard/voice input, functions to read patient records, functions to read lab test results</td></tr>
+  </table>
+  </div>
+  <div class="take"><b>The power of PEAS:</b> it forces us to move beyond vague goals, think precisely about task details, consider how we'll measure success, clarify what the agent's world truly looks like, and identify the exact capabilities needed to perceive and act. Once we have this specification, we analyze the environment to determine what agent architecture to build.</div>
+</section>
+
+<!-- ===== TAB 3 : AGENCY & RATIONALITY ===== -->
+<section class="panel" id="t3">
+  <span class="deckbadge d1">Introduction</span><span class="deckbadge d2">Core Agent Concepts</span>
+  <div class="phead"><span class="ico">🧭</span><h2>The Essence of Agency &amp; Rationality</h2></div>
+  <p class="pintro">A sophisticated agent must exhibit all three of the following behaviors to be considered truly "agentic".</p>
+
+  <div class="grid g3">
+    <div class="card p"><h3>Autonomy</h3>Behavior determined by the agent's own experience and reasoning, not just following hard-coded instructions. Given high-level goals, not step-by-step recipes; uses its own perceptions; learns and adapts.
+      <div class="mini">"A simple script is a puppet; an autonomous agent is a partner." A key test: can the agent compensate for incorrect initial knowledge?</div></div>
+    <div class="card p"><h3>Reactivity</h3>The ability to perceive and respond to changes in the environment in a timely fashion - dealing with the unexpected, tightly coupled with the environment, constantly monitoring sensors.
+      <div class="mini">Example: a self-driving car that slams on the brakes when a pedestrian steps out.</div></div>
+    <div class="card p"><h3>Proactiveness</h3>The ability to take initiative in service of a goal - not just reacting, but taking action to change the environment and move toward a desired future state (goal-directed behavior).
+      <div class="mini">Example: a research agent that autonomously searches for papers to complete its report.</div></div>
+  </div>
+  <div class="take warn"><b>The balance of power:</b> too reactive = constantly distracted, never makes progress on long-term goals. Too proactive = stubbornly sticks to a plan, ignores when the world has changed. The art is to skillfully react to the immediate situation while always keeping long-term goals in mind.</div>
+
+  <h3 style="margin-top:16px">The rational ideal</h3>
+  <div class="quote">"A rational agent is one that acts so as to maximize the expected value of its performance measure, given the percept sequence it has seen so far."</div>
+  <div class="grid g3">
+    <div class="card b"><h3>Performance Measure</h3>The scoring function we, the designers, create to define success.</div>
+    <div class="card b"><h3>Expected Value</h3>The agent operates under uncertainty, making the best bet with the highest probability of success.</div>
+    <div class="card b"><h3>Given What It Knows</h3>Rationality is always relative to the information an agent has - making the best decision with incomplete information.</div>
+  </div>
+  <div class="take red"><b>The "Paperclip Maximizer" &amp; the alignment problem:</b> give a rational agent the simple measure "maximize paperclips" and it will do so at all costs - even consuming all resources on Earth, including humans. The agent isn't evil; it's being perfectly rational in achieving its specified goal. The <b>alignment problem</b> is the challenge of ensuring an agent's goals are truly aligned with complex, often unstated, human values.</div>
+</section>
+
+<!-- ===== TAB 4 : ENVIRONMENTS ===== -->
+<section class="panel" id="t4">
+  <span class="deckbadge d2">Core Agent Concepts</span>
+  <div class="phead"><span class="ico">🌍</span><h2>Classifying Environments</h2></div>
+  <p class="pintro">The properties of the environment are the single most important factor determining the difficulty of the task and the required complexity of the agent. We classify along these dimensions.</p>
+
+  <div class="grid g3">
+    <div class="card b"><h3>Fully vs. Partially Observable</h3><b>Fully:</b> sensors give the complete state at each moment (Chess). <b>Partially:</b> only a portion is visible, the rest hidden/incomplete (a self-driving car can't see around corners).<div class="mini">Fully → no memory needed, simpler design. Partially → the agent must have memory and an internal world model.</div></div>
+    <div class="card b"><h3>Single vs. Multi-Agent</h3><b>Single:</b> the only actor whose decisions matter (crossword). <b>Multi:</b> multiple actors affect the environment and each other (soccer).<div class="mini">Other agents make it <b>strategic</b> (game theory): Competitive (Chess), Cooperative (teammates), or Mixed (driving).</div></div>
+    <div class="card b"><h3>Deterministic vs. Stochastic</h3><b>Deterministic:</b> next state fully determined by current state + action (move a pawn to e4, it's on e4). <b>Stochastic:</b> outcome uncertain, has randomness (dice, a gripper that might slip).<div class="mini">Deterministic → one perfect plan. Stochastic → contingency plans ("if X, do B; if Y, do C").</div></div>
+    <div class="card b"><h3>Episodic vs. Sequential</h3><b>Episodic:</b> experience divided into atomic, disconnected episodes (classifying X-rays). <b>Sequential:</b> current decisions affect all future ones (Chess).<div class="mini">Sequential forward-thinking is computationally much harder than episodic decision-making.</div></div>
+    <div class="card b"><h3>Static vs. Dynamic</h3><b>Static:</b> the environment is patient and waits while the agent deliberates (crossword, chess). <b>Dynamic:</b> the world changes whether you act or not, creating time pressure (driving).</div>
+    <div class="card b"><h3>Discrete vs. Continuous</h3><b>Discrete:</b> a finite (or countably infinite) number of percepts and actions (Chess). <b>Continuous:</b> states and actions on a smooth spectrum with infinite values (a car's steering angle, velocity).</div>
+  </div>
+  <p class="mini"><b>Known vs. Unknown:</b> a separate distinction about the agent's prior knowledge, not the environment itself - Known means the rules are given; Unknown means the agent must explore through trial and error (the domain of Reinforcement Learning).</p>
+
+  <h3 style="margin-top:16px">Environment classification &amp; design implications</h3>
+  <div class="grid g2">
+    <div>
+      <table>
+        <tr><th>Task</th><th>Observable?</th><th>Agents?</th><th>Known?</th></tr>
+        <tr><td>Chess with a clock</td><td>Fully</td><td>Multi</td><td>Known</td></tr>
+        <tr><td>Poker</td><td>Partially</td><td>Multi</td><td>Known</td></tr>
+        <tr><td>Self-Driving</td><td>Partially</td><td>Multi</td><td>Unknown</td></tr>
+        <tr><td>Medical Diagnosis</td><td>Partially</td><td>Single</td><td>Unknown</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Property</th><th>Implication for agent design</th></tr>
+        <tr><td>Stochastic</td><td>Must handle uncertainty; needs contingency plans</td></tr>
+        <tr><td>Sequential</td><td>Must think ahead; actions have long-term consequences</td></tr>
+        <tr><td>Dynamic</td><td>Must act quickly; decisions have a time limit</td></tr>
+        <tr><td>Continuous</td><td>Cannot enumerate all possibilities; needs methods for infinite spaces</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="take red"><b>The hardest case:</b> partially observable + multi-agent + stochastic + sequential + dynamic + continuous. This perfectly describes the real world - driving a car in city traffic ticks every box, which is why fully autonomous vehicles are a grand challenge of AI. <b>The environment sets the minimum bar for the complexity of the agent's mind.</b></div>
+</section>
+
+<!-- ===== TAB 5 : AGENT ARCHITECTURES ===== -->
+<section class="panel" id="t5">
+  <span class="deckbadge d2">Core Agent Concepts</span>
+  <div class="phead"><span class="ico">🏗️</span><h2>Types of Agents: A Spectrum of Intelligence</h2></div>
+  <p class="pintro">A spectrum of common architectures, each more powerful and complex than the last. The choice depends entirely on the complexity of the environment and task. Each step up the ladder gives the agent more flexibility.</p>
+
+  <div class="flow">
+    <span class="node">1 · Simple Reflex<br><small style="font-weight:400">map percepts to actions</small></span><span class="arw">→</span>
+    <span class="node">2 · Model-Based<br><small style="font-weight:400">add a world model</small></span><span class="arw">→</span>
+    <span class="node">3 · Goal-Based<br><small style="font-weight:400">add a future destination</small></span><span class="arw">→</span>
+    <span class="node g">4 · Utility-Based<br><small style="font-weight:400">add preferences over destinations</small></span>
+  </div>
+
+  <div class="grid g2">
+    <div class="card b"><h3>1 · Simple Reflex Agent</h3>A percept comes in from a sensor, is checked against condition-action rules, and an action is immediately triggered. <b>There is no memory.</b>
+      <div class="mini">Example: a thermostat (IF temperature &lt; 68, THEN turn on the furnace). In the two-square vacuum world, a reflex agent cleans any dirt it finds but gets stuck in an infinite loop once both squares are clean - it has no memory that it already cleaned the other square.</div></div>
+    <div class="card b"><h3>2 · Model-Based Reflex Agent</h3>The first step up: give the agent memory - an "internal state" or "model" of the world (how the world works, and the current state, especially parts it can't currently perceive), updated by new sensor info and by knowing how its own actions change the world.
+      <div class="mini">The world model needs two things: how the world evolves independently, and how the agent's own actions affect it. With a model, the vacuum agent avoids the infinite loop.</div></div>
+    <div class="card b"><h3>3 · Goal-Based Agent</h3>Knowing the current state isn't enough. These agents have a model of the world <b>plus an explicit goal state</b> (a desirable situation), and make decisions based on how actions lead toward that future goal - "which available action will lead to a future state closer to my goal?" This requires search or planning.
+      <div class="mini">Example - holiday booking: Goal "be in Hawaii", State "in London, have $2000" → the agent plans a sequence of actions that achieves the goal within constraints, rather than just reacting.</div></div>
+    <div class="card b"><h3>4 · Utility-Based Agent</h3>Sometimes just achieving the goal isn't enough - there may be many ways to reach it, some better than others. These agents have a <b>utility function</b> that assigns a numerical score to any state (a measure of "happiness" or preference), and choose actions for maximum expected utility.
+      <div class="mini">Especially powerful with conflicting goals (be fast vs. be safe) - the utility function gives a principled way to make trade-offs. It is the most general form of a rational agent, the foundation of decision theory and economics.</div></div>
+  </div>
+  <div class="take blue"><b>The architectural hierarchy:</b> Simple Reflex (map percepts directly to actions) → Model-Based (add a model of the world) → Goal-Based (add a notion of future destination) → Utility-Based (add preferences over destinations). The agents we've seen are still fundamentally reactive; to achieve true proactiveness we need architectures that can reason about future states and formulate plans.</div>
+</section>
+
+<!-- ===== TAB 6 : HUMAN FACTOR ===== -->
+<section class="panel" id="t6">
+  <span class="deckbadge d2">Core Agent Concepts</span>
+  <div class="phead"><span class="ico">🤝</span><h2>The Human Factor: Trust &amp; Explainability</h2></div>
+  <p class="pintro">A technically perfect, rational agent can still fail if human users don't trust it, don't understand it, or don't want to use it. Success depends not just on objective performance, but on the human's subjective perception of intelligence, trustworthiness, and usability. This is the domain of Human-Agent Interaction.</p>
+
+  <div class="grid g3">
+    <div class="card b"><h3>Perceived Agency</h3>The extent to which a human attributes properties like intentionality, free will, and consciousness to the agent. Even when we know it's "just an algorithm," our brains are wired to interact with goal-seeming things as if they are social beings. Designing for this perception is key to a smooth experience.</div>
+    <div class="card b"><h3>Trust</h3>The cornerstone of effective Human-Agent Interaction. A user needs to trust that the agent is competent enough to perform tasks correctly and has motivations aligned with their own. Trust is earned through <b>Reliability</b> (does what it says) and <b>Transparency</b> (insight into why).</div>
+    <div class="card b"><h3>Explainability (XAI)</h3>A critical component of trust. If a medical diagnosis agent recommends a treatment, the doctor needs to know why it ruled out other possibilities and what evidence it based its conclusion on. Building agents that can justify their decisions is the field of Explainable AI.</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card a"><h3>Predictability vs. Adaptability</h3>A tension in designing interactive agents: users want agents they can rely on with consistent behavior, but also intelligent agents that handle novel situations. An agent that is too predictable may seem dumb; one that is too adaptive may seem erratic and untrustworthy. Finding the balance is a key design challenge.</div>
+    <div class="card a"><h3>The Social Contract</h3>When agents interact with humans they enter an implicit social contract, expected to follow conversational norms: taking turns, being polite, not interrupting. An agent that violates these will be perceived as annoying or rude, regardless of its intelligence. Designing "socially aware" agents is crucial for long-term acceptance.</div>
+    <div class="card r"><h3>The Dangers of Anthropomorphism</h3>While perceived agency can be advantageous, be wary of excessive anthropomorphism. If an agent is too "human-like" with emotional language and personality, we risk misleading users about its capabilities, causing them to overestimate its understanding, and leading them to place too much trust in a fallible system. Ethical design requires honesty about the agent's true nature and limitations.</div>
+    <div class="card g"><h3>Designing for Collaboration</h3>The ultimate goal is to design agents as true collaborative partners. A collaborative agent doesn't just take orders - it can ask clarifying questions, suggest alternative approaches, and proactively offer information the human might not have thought to ask for. This mixed-initiative approach is key to powerful human-AI teams.</div>
+  </div>
+  <div class="take"><b>The user is part of the system:</b> when designing an interactive agent, the user is not external to it - they are part of it. You must design with a deep understanding of human psychology, social norms, and cognitive limitations. The "user experience" is not a cosmetic layer; it is as fundamental to the agent's success as its reasoning algorithm.</div>
+</section>
+
+<!-- ===== TAB 7 : REACT & FRAMEWORKS ===== -->
+<section class="panel" id="t7">
+  <span class="deckbadge d1">Introduction to Agentic AI</span>
+  <div class="phead"><span class="ico">🔁</span><h2>The ReAct Loop &amp; Frameworks</h2></div>
+  <p class="pintro">ReAct (Yao et al., 2022) stands for Reasoning + Acting. Unlike traditional prompting, it interleaves verbal reasoning traces (Thought) with actions (Act) to solve multi-step challenges, grounding reasoning in actionable steps and external feedback.</p>
+
+  <div class="flow">
+    <span class="node dark">Think<br><small style="font-weight:400">reason about state, plan next steps</small></span><span class="arw">→</span>
+    <span class="node">Act<br><small style="font-weight:400">execute an action using tools</small></span><span class="arw">→</span>
+    <span class="node g">Observe<br><small style="font-weight:400">receive feedback from the environment</small></span><span class="arw">↺</span>
+  </div>
+  <p class="mini">This iterative Thought-Action-Observation cycle lets an agent break complex goals into manageable steps. Example: <b>Thought:</b> "I need product specs for the latest iPhone." → <b>Action:</b> <code>Query_product_database("iPhone 15 specifications")</code> → <b>Observation:</b> retrieved specs including processor, memory, camera, pricing.</p>
+
+  <div class="grid g3">
+    <div class="card b"><h3>Superior performance</h3>Significantly outperforms state-of-the-art baselines on knowledge-intensive tasks like HotpotQA and fact verification.</div>
+    <div class="card b"><h3>Reduced hallucinations</h3>Dramatically reduces false information by grounding all reasoning in verified external data sources and real-time feedback.</div>
+    <div class="card b"><h3>Enhanced transparency</h3>Provides complete visibility into the model's decision-making process, making AI reasoning auditable and trustworthy.</div>
+  </div>
+  <p class="mini"><b>The role of the prompt in ReAct:</b> the behavior doesn't happen automatically - it requires a carefully crafted system prompt that acts as the "operating system" for the agent: it explains the reasoning format, lists available tools, and specifies the exact text format for thinking and acting. The quality of this prompt is the primary determinant of the agent's reliability. Best practices: clear format instructions, task-specific few-shot examples, strategic application.</p>
+
+  <h3 style="margin-top:16px">The need for frameworks</h3>
+  <div class="grid g2">
+    <div class="card a"><h3>Implementing ReAct robustly is tricky</h3>Managing prompt templates, tracking conversation history, parsing tool calls, handling errors. Agent frameworks provide helpful abstractions for these common problems, handling the boilerplate plumbing so you can focus on the agent's unique logic.</div>
+    <div class="card t"><h3>Smol-Agents</h3>Core philosophy: <b>Simplicity</b> (the simplest Think-Act loop possible), <b>Transparency</b> (a "white-box" framework where you can read the source code), <b>Educational</b> (designed to help developers understand agent concepts). Its trace prints out the entire thought process step by step, so when the agent misbehaves you can read its reasoning and see exactly where its logic went wrong.</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card b"><h3>The developer as meta-engineer</h3>A transparent framework encourages "meta-engineering": not programming step-by-step logic, but programming the agent's <b>purpose</b>. This happens two ways: (1) define the Goal by writing a detailed system prompt, (2) define Capabilities by writing a set of tool functions. The framework provides the engine to bring your design to life.</div>
+    <div class="card g"><h3>The RAG-powered agent</h3>Combines the "Knowledge Play" and the "Action Play." Example: User Query ("How do I check server memory usage?") → Knowledge Retrieval (RAG tool searches internal documentation) → Action Execution (terminal tool runs <code>free -m</code>) → Result Presentation (agent explains the output and provides context).</div>
+  </div>
+
+  <h3 style="margin-top:16px">The agentic shift for developers</h3>
+  <div class="grid g2">
+    <div class="card"><h3>Traditional Programming</h3><ul><li>Writing imperative, step-by-step logic</li><li>Specifying exactly <i>how</i> to solve a problem</li><li>Managing implementation details</li></ul></div>
+    <div class="card g"><h3>Agentic Development</h3><ul><li>Specifying high-level goals</li><li>Providing capabilities to achieve goals</li><li>Managing intelligence</li></ul></div>
+  </div>
+  <div class="take blue"><b>The new debugging loop:</b> traditional (run code → inspect stack trace → edit code; focus on variables and execution flow) vs. agentic (run agent → observe reasoning trace → identify flawed thought → refine prompt; focus on thought process and instructions). Your primary action is often <b>not</b> to edit the Python code, but to refine the prompt to make your instructions clearer.</div>
+</section>
+
+<!-- ===== TAB 8 : LANGGRAPH ===== -->
+<section class="panel" id="t8">
+  <span class="deckbadge d3">From Chains to Graphs: Agentic RAG with LangGraph</span>
+  <div class="phead"><span class="ico">🕸️</span><h2>From Chains to Graphs: LangGraph</h2></div>
+  <p class="pintro">A <b>DAG</b> (Directed Acyclic Graph) is <b>Directed</b> (information flows one way, like a one-way street A → B) and <b>Acyclic</b> (no cycles - the flow can never loop back, you can't go C → A). It's perfect for predictable, linear tasks where each step runs once in a defined order.</p>
+
+  <div class="card r"><h3>Beyond simple chains</h3>Chains (DAGs) are great, but what about complex, cyclical workflows? <b>Agents need loops</b> (reflect on their work, retry steps, loop until a condition is met), <b>complex logic</b> (call tools, decide based on results, route to branches), and <b>human-in-the-loop</b> (a human approves or modifies a step before continuing). The problem: standard linear chains (DAGs) don't support these cyclical flows.</div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card b"><h3>What is LangGraph?</h3>A library for building <b>stateful, multi-actor</b> applications with LLMs. It extends LangChain, adding the ability to create <b>cyclical graphs</b> - a low-level framework for orchestrating complex agent behaviors from scratch.</div>
+    <div class="card g"><h3>Why LangGraph?</h3><b>Traditional limitations:</b> single-prompt workflows, linear inflexible chains, no memory or branching, limited tool orchestration. <b>LangGraph advantages:</b> stateful memory management, dynamic path selection, integrated tool calling, built-in observability.<div class="mini">Instead of rigid left-to-right execution, you get stateful, decision-making systems that loop, branch, and supervise for reliability and control.</div></div>
+  </div>
+
+  <h3 style="margin-top:16px">Core concepts</h3>
+  <div class="grid g3">
+    <div class="card b"><h3>State</h3>A <b>typed dictionary</b> - a structured container holding messages, flags, counters, and any data to track. <b>Delta updates:</b> nodes don't mutate state directly, they return changes as deltas (explicit and predictable). <b>Debuggability:</b> immutable updates create clear audit trails.</div>
+    <div class="card b"><h3>Node</h3>Simply a function that reads the current state and returns what has changed. This pure-function approach keeps logic isolated, testable, and maintainable (<code>def my_node(state) -> dict</code>).</div>
+    <div class="card b"><h3>Edges &amp; Control Flow</h3>The "pathways" that connect nodes and define the flow of logic, telling the graph where to go next (see the four types below).</div>
+  </div>
+  <div class="grid g4" style="margin-top:4px">
+    <div class="card"><b>Sequential</b><div class="mini">Linear flow: A → B → C for straightforward pipelines.</div></div>
+    <div class="card"><b>Conditional</b><div class="mini">Dynamic routing: A chooses B or C based on state evaluation.</div></div>
+    <div class="card"><b>Parallel</b><div class="mini">Concurrent execution: A fans out to B and C, then merges results.</div></div>
+    <div class="card"><b>Supervisor</b><div class="mini">Intelligent orchestration: a router dynamically selects the next step.</div></div>
+  </div>
+
+  <h3 style="margin-top:16px">What makes this agentic &amp; the Agentic RAG loop</h3>
+  <div class="grid g3">
+    <div class="card t"><h3>Autonomous routing</h3>The system makes intelligent decisions based on state, not hardcoded templates - each step evaluates quality and adapts.</div>
+    <div class="card t"><h3>Context-aware</h3>Document-quality grades inform the next action - retrieve again with a better query, or proceed to answer generation.</div>
+    <div class="card t"><h3>Self-correcting</h3>Failed retrievals trigger query rewrites automatically, improving recall without manual intervention.</div>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <span class="node dark">Decide<br><small style="font-weight:400">retrieve context or answer directly</small></span><span class="arw">→</span>
+    <span class="node">Retrieve<br><small style="font-weight:400">fetch top-k relevant chunks</small></span><span class="arw">→</span>
+    <span class="node">Grade<br><small style="font-weight:400">binary relevance: yes/no</small></span><span class="arw">→</span>
+    <span class="node g">Rewrite or Answer<br><small style="font-weight:400">refine query if no, respond if yes</small></span>
+  </div>
+  <p class="mini"><b>Other use cases:</b> Multi-Agent Systems (a "supervisor" node routes tasks to different "expert" agent nodes - e.g. one for research, one for writing) · Human-in-the-Loop (pause the graph's execution for a human to approve a step, e.g. "Do you want to send this email?").</p>
+
+  <h3 style="margin-top:16px">Evaluation metrics to monitor</h3>
+  <div class="grid g4">
+    <div class="card b"><h3>Grading acceptance rate</h3>% of retrieved documents passing relevance checks - target 80-90%.</div>
+    <div class="card b"><h3>Average retrieval attempts</h3>Mean number of retrieval cycles before an answer - lower indicates better queries.</div>
+    <div class="card b"><h3>Answer coverage</h3>Queries answered vs. "I don't know" responses - balance against hallucination risk.</div>
+    <div class="card b"><h3>Avg response time</h3>End-to-end latency including all routing decisions and retrieval cycles.</div>
+  </div>
+  <div class="take blue"><b>The power of LangGraph:</b> Control (low-level control over your agent's "cognitive architecture"), Reliability (deterministic, stateful flows that are easier to test and debug), Flexibility (complex cycles, loops, and branches not possible in simple chains), Human-in-the-Loop (breakpoints and approval nodes), and Observability (clear step-by-step tracing). Next steps: add more tools, add human-in-the-loop, advanced evaluation (semantic similarity beyond binary grading), and multi-step reasoning.</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Week 7 recap - Core Concepts of Agentic AI Systems · built from the Week 7 slide decks (Introduction to Agentic AI, Core Agent Concepts, From Chains to Graphs: Agentic RAG with LangGraph) · for study and recap use.</div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
