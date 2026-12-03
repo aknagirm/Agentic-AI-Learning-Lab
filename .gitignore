@@ -7,7 +7,7 @@ __pycache__/
 .codesight/
 
 # Local credentials
-DualLens_Analytics/config.json
+projects/DualLens_Analytics/config.json
 .env
 .env.*
 !.env.example
