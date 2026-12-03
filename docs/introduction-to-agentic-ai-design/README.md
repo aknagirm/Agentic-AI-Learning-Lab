@@ -14,6 +14,10 @@
 8. [The Human Factor: Trust and Explainability](5.7%20The%20Human%20Factor%20-%20Trust%20and%20Explainability.md)
 9. [Introduction to LangGraph](5.8%20Introduction%20to%20LangGraph.md)
 
+## Quick recap
+
+[Open the Agentic AI Core Concepts Week 7 recap](resources/agentic_ai_core_concepts_week7_recap%20%282%29.html) in your browser for a concise review of this topic.
+
 ## Supporting materials
 
 Upload presentations, documents, PDFs, HTML pages, images, and other supporting files to the [resources](resources/README.md) folder.
