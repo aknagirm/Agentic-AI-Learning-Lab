@@ -16,7 +16,8 @@ Prompt design, model inputs, evaluation methods, workflow lifecycles, cost and p
 Agent behavior, ReAct, retrieval-augmented agents, PEAS, agent types, explainability, and LangGraph.
 
 - [Open the section](docs/introduction-to-agentic-ai-design/README.md)
-- [Upload supporting resources](docs/introduction-to-agentic-ai-design/resources/README.md)
+- [Open Core Concepts of Agentic AI Systems](docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/README.md)
+- [Upload supporting resources](docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/resources/README.md)
 
 ## Projects
 
@@ -39,8 +40,10 @@ Agent behavior, ReAct, retrieval-augmented agents, PEAS, agent types, explainabi
 │   │   └── lessons
 │   └── introduction-to-agentic-ai-design/
 │       ├── README.md
-│       ├── resources/
-│       └── lessons
+│       └── core-concepts-of-agentic-ai-systems/
+│           ├── README.md
+│           ├── resources/
+│           └── 5.x lessons
 └── projects/
     └── DualLens_Analytics/
 ```

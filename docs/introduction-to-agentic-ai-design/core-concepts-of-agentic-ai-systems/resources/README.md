@@ -1,6 +1,6 @@
-# Introduction to Agentic AI Design Resources
+# Core Concepts of Agentic AI Systems Resources
 
-[Back to the section](../README.md) | [Global navigation](../../../README.md)
+[Back to the topic](../README.md) | [Global navigation](../../../../README.md)
 
 Store supporting materials for this section here, including:
 
