@@ -4,36 +4,70 @@
 
 Maintain structured Markdown notes for an Agentic AI course. The user provides topic names and rough learning points. Convert those points into clear, standalone study notes and edit the files directly.
 
-The notes currently live in `AgenticAI/`. The user intends to separate this material into a repository named `agentic-ai-learning-lab`, but files must not be moved and a new repository must not be created until the user explicitly requests it.
+The notes live under `docs/`, grouped first by learning section and then by topic folder. The repository root `README.md` provides global navigation.
 
 ## Important Paths
 
-- Current course folder: `AgenticAI/`
-- Chapter 4 overview: `AgenticAI/4. Prompt Optimization and Evaluation.md`
-- Chapter 5 overview: `AgenticAI/5. Pathway to Agentic AI.md`
-- Course-writing instructions: `AgenticAI/CONTEXT.md`
-- Planned standalone repository name: `agentic-ai-learning-lab`
+- Global navigation: `README.md`
+- Generative AI section: `docs/generative-ai-foundations/`
+- Agentic AI section: `docs/introduction-to-agentic-ai-design/`
+- Core Concepts topic folder: `docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/`
+- Core Concepts navigation: `docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/README.md`
+- Core Concepts resources: `docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/resources/`
+- Course-writing instructions: `CONTEXT.md`
 
-At the start of a new session, read this file and the relevant chapter overview before editing topic notes.
+At the start of a new session, read this file, the relevant section `README.md`, and the topic-folder `README.md` before editing topic notes.
 
-## Current Course State
+## Canonical Topic Folder Structure
 
-Chapter 5 currently contains:
+Use `core-concepts-of-agentic-ai-systems` as the reference structure for all topic folders going forward:
 
 ```text
-AgenticAI/
-├── 5. Pathway to Agentic AI.md
-├── 5.1 Understanding Agent Behavior.md
-├── 5.2 Learning the ReAct Framework.md
-├── 5.3 Building the RAG-powered Agent.md
-├── 5.4 Environmental Properties of Agents - PEAS.md
-├── 5.5 Simple Reflex and Model-Based Reflex Agents.md
-├── 5.6 Goal-Based and Utility-Based Agents.md
-├── 5.7 The Human Factor - Trust and Explainability.md
-└── 5.8 Introduction to LangGraph.md
+docs/introduction-to-agentic-ai-design/
+└── core-concepts-of-agentic-ai-systems/
+    ├── README.md
+    ├── 5. Pathway to Agentic AI.md
+    ├── 5.1 Understanding Agent Behavior.md
+    ├── 5.2 Learning the ReAct Framework.md
+    ├── 5.3 Building the RAG-powered Agent.md
+    ├── 5.4 Environmental Properties of Agents - PEAS.md
+    ├── 5.5 Simple Reflex and Model-Based Reflex Agents.md
+    ├── 5.6 Goal-Based and Utility-Based Agents.md
+    ├── 5.7 The Human Factor - Trust and Explainability.md
+    ├── 5.8 Introduction to LangGraph.md
+    └── resources/
+        ├── README.md
+        ├── agentic_ai_core_concepts_week7_recap (2).html
+        ├── tutorial-slides/
+        │   ├── 1. Introduction_to_Agentic_AI.pdf
+        │   ├── 2. Core Agent Concepts.pdf
+        │   └── 3. From-Chains-to-Graphs-Agentic-RAG-with-LangGraph.pdf
+        └── practice-set/
+            ├── agentic_ai_research_papers.zip
+            ├── AgenticRAG_W6_Rec_NB (2).ipynb
+            ├── Goal_Based_&_Utility_Based_Agent.ipynb
+            ├── Hands_on_Introduction_to_LangGraph.ipynb
+            ├── LangGraph_Basics.ipynb
+            └── mls/
+                ├── corpus_pdfs.zip
+                ├── Recap of Core Concepts of Agentic AI Systems.pdf
+                ├── tavily_guide.pdf
+                └── Week_7_JHU_AgenticAI_LangGraph_AgenticRAG.ipynb
 ```
 
-The latest topic is `5.8 Introduction to LangGraph.md`.
+Apply this pattern to future topic folders:
+
+- Place the topic navigation page at `<topic-folder>/README.md`.
+- Keep the chapter overview and numbered Markdown lessons directly inside the topic folder.
+- Place all supporting material under `<topic-folder>/resources/`.
+- Place presentation files under `resources/tutorial-slides/`.
+- Place notebooks, exercises, archives, and practice material under `resources/practice-set/`.
+- Preserve meaningful nested resource folders, such as `resources/practice-set/mls/`, when a resource bundle requires them.
+- Add links from the topic `README.md` to lessons, recaps, and resource collections.
+- Add the topic folder to its parent section `README.md` and the root `README.md` when appropriate.
+- Verify every local Markdown link after moving or adding files.
+
+The latest numbered topic is `5.8 Introduction to LangGraph.md`.
 
 ## Writing Style
 
@@ -67,24 +101,30 @@ Small wording differences or another example of an already well-covered concept 
 
 ## File Organization
 
-Use one overview file for each chapter and a separate file for every numbered topic.
+Use one folder for each topic group. Keep its navigation page, chapter overview, numbered topic files, and dedicated resources together.
 
 Example:
 
 ```text
-AgenticAI/
-├── 5. Pathway to Agentic AI.md
-├── 5.1 Understanding Agent Behavior.md
-├── 5.2 Learning the ReAct Framework.md
-└── 5.3 Building the RAG-powered Agent.md
+docs/<learning-section>/<topic-folder>/
+├── README.md
+├── 5. Chapter Overview.md
+├── 5.1 First Topic.md
+├── 5.2 Second Topic.md
+└── resources/
+    ├── README.md
+    ├── tutorial-slides/
+    └── practice-set/
 ```
 
 Rules:
 
+- The topic-folder `README.md` links to the chapter overview, numbered lessons, quick recaps, and resource collections.
 - The chapter overview contains the chapter title, a short description, a linked topic list, and brief topic descriptions.
-- Detailed notes belong in numbered topic files.
+- Detailed notes belong in numbered topic files in the same topic folder.
+- Supporting files do not belong beside lesson files; place them in the topic's `resources/` hierarchy.
 - Use nested numbering such as `4.1.1` when a detailed topic belongs under another topic.
-- Ask before creating a file when the requested numbering is ambiguous.
+- Ask before creating a file when the requested numbering or destination topic folder is ambiguous.
 - Use the exact topic number and title supplied by the user unless a filename-safe punctuation change is required.
 
 ## Markdown Structure
@@ -161,7 +201,7 @@ After each update, report concisely:
 Example:
 
 ```markdown
-Updated [**5.8 Topic Name.md**](<AgenticAI/5.8 Topic Name.md>):
+Updated [**5.8 Topic Name.md**](<docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/5.8 Topic Name.md>):
 
 - **Main Section:** lines 20–31
 - **Second Section:** lines 32–40
