@@ -11,3 +11,12 @@ Agent behavior, ReAct, retrieval-augmented agents, PEAS, agent types, explainabi
 - [Open the topic](core-concepts-of-agentic-ai-systems/README.md)
 - [Open the quick recap](core-concepts-of-agentic-ai-systems/README.md#quick-recap)
 - [Upload supporting resources](core-concepts-of-agentic-ai-systems/resources/README.md)
+
+### [Planning & Reasoning Mechanisms](planning-and-reasoning-mechanisms/README.md)
+
+Planning methods, reasoning strategies, and supporting mechanisms for agentic AI systems.
+
+- [Open the topic](planning-and-reasoning-mechanisms/README.md)
+- [Upload supporting resources](planning-and-reasoning-mechanisms/resources/README.md)
+- [Add tutorial slides](planning-and-reasoning-mechanisms/resources/tutorial-slides/README.md)
+- [Add practice sets](planning-and-reasoning-mechanisms/resources/practice-set/README.md)

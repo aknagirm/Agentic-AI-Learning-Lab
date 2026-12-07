@@ -13,11 +13,13 @@ Prompt design, model inputs, evaluation methods, workflow lifecycles, cost and p
 
 ### [Introduction to Agentic AI Design](docs/introduction-to-agentic-ai-design/README.md)
 
-Agent behavior, ReAct, retrieval-augmented agents, PEAS, agent types, explainability, and LangGraph.
+Core agent concepts, planning and reasoning mechanisms, ReAct, retrieval-augmented agents, PEAS, agent types, explainability, and LangGraph.
 
 - [Open the section](docs/introduction-to-agentic-ai-design/README.md)
 - [Open Core Concepts of Agentic AI Systems](docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/README.md)
-- [Upload supporting resources](docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/resources/README.md)
+- [Open Planning & Reasoning Mechanisms](docs/introduction-to-agentic-ai-design/planning-and-reasoning-mechanisms/README.md)
+- [Upload Core Concepts resources](docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/resources/README.md)
+- [Upload Planning & Reasoning resources](docs/introduction-to-agentic-ai-design/planning-and-reasoning-mechanisms/resources/README.md)
 
 ## Projects
 
@@ -40,10 +42,15 @@ Agent behavior, ReAct, retrieval-augmented agents, PEAS, agent types, explainabi
 │   │   └── lessons
 │   └── introduction-to-agentic-ai-design/
 │       ├── README.md
-│       └── core-concepts-of-agentic-ai-systems/
+│       ├── core-concepts-of-agentic-ai-systems/
+│       │   ├── README.md
+│       │   ├── resources/
+│       │   └── 5.x lessons
+│       └── planning-and-reasoning-mechanisms/
 │           ├── README.md
-│           ├── resources/
-│           └── 5.x lessons
+│           └── resources/
+│               ├── tutorial-slides/
+│               └── practice-set/
 └── projects/
     └── DualLens_Analytics/
 ```
