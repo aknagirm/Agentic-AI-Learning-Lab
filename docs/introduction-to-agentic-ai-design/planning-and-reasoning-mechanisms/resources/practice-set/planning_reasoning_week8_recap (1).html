@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Week 8 Recap - Planning & Reasoning Mechanisms</title>
+<style>
+  :root{
+    --navy:#0b2d5c; --blue:#1b5fc4; --blue2:#3b82f6; --sky:#e8f1fe;
+    --ink:#1b2430; --muted:#5d6b7e; --line:#e2e8f2; --cardline:#edf1f8;
+    --bg:#f6f9fe; --white:#fff;
+    --green:#15803d; --green-bg:#e9f8ef; --green-line:#bfe6cd;
+    --amber:#9a6700; --amber-bg:#fff6e0; --amber-line:#f3dca0;
+    --red:#c0362c; --red-bg:#fdecea; --red-line:#f5c7c1;
+    --purple:#6d28d9; --purple-bg:#f1ecfe;
+    --teal:#0f766e; --teal-bg:#e3f6f3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  .wrap{width:80%;max-width:1480px;margin:0 auto;padding:0}
+  @media(max-width:820px){.wrap{width:92%}}
+
+  header.hero{background:linear-gradient(115deg,#0b2d5c 0%,#1b5fc4 60%,#3b82f6 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{display:flex;flex-direction:column;gap:6px}
+  .hero .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:700}
+  .hero h1{margin:0;font-size:27px;letter-spacing:.2px}
+  .hero p{margin:2px 0 0;opacity:.92;font-size:14px;max-width:76ch}
+
+  .tabbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,45,92,.05)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+  .tabs::-webkit-scrollbar{height:6px}
+  .tabs::-webkit-scrollbar-thumb{background:#cbd6ea;border-radius:9px}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab:hover{border-color:#b9ccec;color:var(--blue)}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .n{font-size:11px;opacity:.7}
+
+  main{padding:22px 0 50px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .deckbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    padding:2px 9px;border-radius:6px;margin-bottom:8px;margin-right:5px}
+  .d1{background:var(--sky);color:var(--blue)}
+  .d2{background:var(--purple-bg);color:var(--purple)}
+  .phead{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+  .phead .ico{font-size:24px}
+  .phead h2{margin:0;font-size:22px;color:var(--navy)}
+  .pintro{color:var(--muted);font-size:14px;margin:4px 0 16px;max-width:98ch}
+
+  h3{font-size:14px;color:var(--navy);margin:0 0 7px;font-weight:700;letter-spacing:.2px}
+  p{margin:5px 0}
+  b{color:var(--navy)}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:#eef2fb;color:#234;padding:1px 5px;border-radius:5px}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:var(--white);border:1px solid var(--cardline);border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(11,45,92,.04)}
+  .card.b{border-left:4px solid var(--blue)}
+  .card.g{border-left:4px solid var(--green)}
+  .card.a{border-left:4px solid var(--amber)}
+  .card.r{border-left:4px solid var(--red)}
+  .card.p{border-left:4px solid var(--purple)}
+  .card.t{border-left:4px solid var(--teal)}
+  .card ul{margin:5px 0 0;padding-left:17px}
+  .card li{margin:2px 0;font-size:13px}
+  .mini{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .take{border-radius:11px;padding:11px 15px;margin:16px 0 0;font-size:13.5px;background:var(--green-bg);border:1px solid var(--green-line);color:#15502f}
+  .take b{color:#0e3d22}
+  .take.blue{background:var(--sky);border-color:#cfe0fb;color:#17365f}.take.blue b{color:var(--navy)}
+  .take.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6b4a00}.take.warn b{color:#6b4a00}
+  .take.red{background:var(--red-bg);border-color:var(--red-line);color:#8a271f}.take.red b{color:#8a271f}
+  .take.navy{background:var(--navy);border-color:var(--navy);color:#eaf1fb}.take.navy b{color:#fff}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+  .chip{background:var(--sky);color:var(--blue);border:1px solid #cfe0fb;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+  .chip.g{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+  .chip.a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .chip.r{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .node{background:var(--sky);border:1px solid #cfe0fb;border-radius:10px;padding:8px 13px;font-weight:600;color:var(--navy);font-size:13px;text-align:center}
+  .node.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.g{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+  .arw{color:var(--blue);font-weight:800}
+
+  .steprow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0}
+  .steprow.s3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.steprow,.steprow.s3{grid-template-columns:1fr 1fr}}
+  .step{background:#fff;border:1px solid var(--cardline);border-radius:11px;padding:11px 13px;border-top:3px solid var(--blue)}
+  .step .n{display:inline-flex;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:5px}
+  .step strong{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+  .step small{color:var(--muted);font-size:12px;line-height:1.4}
+
+  table{width:100%;border-collapse:collapse;margin:4px 0;font-size:12.5px}
+  td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#f7fafe}
+
+  .quote{background:var(--navy);color:#eaf1fb;border-radius:12px;padding:14px 18px;font-style:italic;font-size:15px;font-weight:600;margin:6px 0}
+  .trace{background:#f3f7fd;border-left:3px solid var(--blue);border-radius:0 9px 9px 0;padding:8px 12px;font-size:13px;margin:6px 0}
+  .trace b{color:var(--navy)}
+
+  footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">Weekly Recap</span>
+    <h1>Planning &amp; Reasoning Mechanisms</h1>
+    <p>How agents think: reasoning vs planning, Chain of Thought, the ReAct loop with a full worked trace, agent architectures from BDI to LLM-based designs, advanced paradigms and evaluation, plus the Model Context Protocol. Click a tab to jump to a theme.</p>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="t1"><span class="n">01</span>Reasoning vs. Planning</button>
+      <button class="tab" data-t="t2"><span class="n">02</span>Chain of Thought</button>
+      <button class="tab" data-t="t3"><span class="n">03</span>ReAct Framework</button>
+      <button class="tab" data-t="t4"><span class="n">04</span>ReAct Trace</button>
+      <button class="tab" data-t="t5"><span class="n">05</span>Agent Architectures</button>
+      <button class="tab" data-t="t6"><span class="n">06</span>Advanced Paradigms</button>
+      <button class="tab" data-t="t7"><span class="n">07</span>Model Context Protocol</button>
+      <button class="tab" data-t="t8"><span class="n">08</span>MCP in Practice</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<!-- ===== TAB 1 : FOUNDATIONS ===== -->
+<section class="panel active" id="t1">
+  <span class="deckbadge d1">Agentic AI · Foundations</span>
+  <div class="phead"><span class="ico">🧠</span><h2>Reasoning vs. Planning</h2></div>
+  <p class="pintro">In the "Sense-Think-Act" loop, reasoning and planning are the core processes of the <b>Think</b> step - where the agent takes raw data from its perceptions, combines it with goals and knowledge, and makes a deliberate, intelligent choice about what to do next.</p>
+
+  <div class="grid g2">
+    <div class="card b"><h3>Reasoning</h3>Focuses on the immediate: working out the next logical step (the "brain and gears").</div>
+    <div class="card b"><h3>Planning</h3>Creates sequences of future actions - a map from the current state to the goal.</div>
+  </div>
+
+  <h3 style="margin-top:16px">"Fast" vs. "Slow" thinking in LLMs</h3>
+  <div class="grid g2">
+    <div class="card a"><h3>System 1: Fast, Intuitive, Pattern-Matching</h3><ul><li>The LLM's default behavior - rapidly predicting the next word based on learned patterns</li><li>Great for simple questions</li></ul></div>
+    <div class="card b"><h3>System 2: Slow, Deliberate, Logical</h3><ul><li>Engaged through techniques like Chain of Thought and ReAct</li><li>Required for complex, multi-step problems</li></ul></div>
+  </div>
+  <div class="take navy" style="margin-top:12px"><b>Reasoning and planning paradigms force LLMs out of lazy System 1 mode into rigorous, step-by-step System 2 thinking.</b></div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card g"><h3>LLMs as zero-shot reasoners</h3>LLMs have an innate, commonsense ability to reason about the next logical step without needing a formal world model or planner. <i>"I have a leaky faucet. What should I do first?"</i> → <i>"First, shut off the water supply under the sink."</i> This zero-shot reasoning is the foundation of modern agentic architectures.</div>
+    <div class="card r"><h3>Limits of zero-shot reasoning</h3>On multi-step problems requiring careful deduction and tracking of state, LLMs can easily: forget crucial details from earlier in the problem, make incorrect logical leaps, and fail to maintain consistency throughout the reasoning process. These limits led researchers to explore new ways to improve LLM reasoning reliability.</div>
+  </div>
+  <div class="take blue"><b>The synthesis - reasoning to plan:</b> modern agents use the LLM's reasoning to construct a plan step-by-step - reason about the first step, then (based on the expected outcome) reason about the second, and iterate. This combines the flexibility of step-by-step reasoning with the goal-directedness of planning.</div>
+</section>
+
+<!-- ===== TAB 2 : CHAIN OF THOUGHT ===== -->
+<section class="panel" id="t2">
+  <span class="deckbadge d1">Agentic AI · Chain of Thought</span>
+  <div class="phead"><span class="ico">🔗</span><h2>Chain of Thought (CoT)</h2></div>
+  <p class="pintro">CoT was a breakthrough discovery in prompting: simply append "Let's think step-by-step" to complex problems. This forces the model to slow down and decompose the problem, generating an "inner monologue" of intermediate steps and letting it check its own work. Externalizing reasoning dramatically increases accuracy.</p>
+
+  <div class="grid g2">
+    <div class="card r"><h3>Standard prompt</h3><b>Q:</b> "A farmer had 15 sheep. All but 8 died. How many are left?"<br><b>A:</b> "7 sheep are left." <b>(Incorrect)</b> - it incorrectly subtracts 8 from 15.</div>
+    <div class="card g"><h3>CoT prompt</h3><b>Q:</b> "...How many are left? Let's think step-by-step."<br><b>Reasoning:</b> "The phrase 'all but 8 died' means 8 sheep survived. So the farmer has 8 sheep left."<br><b>A:</b> "8 sheep are left." <b>(Correct)</b></div>
+  </div>
+  <p class="mini">CoT forces the model to break down the language and logic, avoiding reflexive errors.</p>
+
+  <h3 style="margin-top:16px">Tracing a simple CoT reasoning process</h3>
+  <div class="trace"><b>Identify the question:</b> "Is the Eiffel Tower taller than the Empire State Building?" → <b>Retrieve information:</b> "The Eiffel Tower is approximately 330 meters tall. The Empire State Building is approximately 381 meters tall." → <b>Compare heights:</b> "Since 330m is less than 381m, the Eiffel Tower is not taller." → <b>Draw conclusion:</b> "Therefore, the statement is false."</div>
+
+  <h3 style="margin-top:16px">Why does CoT work?</h3>
+  <div class="grid g3">
+    <div class="card b"><h3>Problem Decomposition</h3>Breaks difficult multi-step problems into smaller, easier intermediate steps.</div>
+    <div class="card b"><h3>External Scratchpad</h3>Provides a way for the model to track its own work and remember intermediate results.</div>
+    <div class="card b"><h3>Extended Compute Time</h3>Allocates more tokens to the reasoning process, giving the model more "thinking time."</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card a"><h3>Zero-Shot CoT</h3>The simplest form: append the "magic phrase" <i>"Let's think step-by-step"</i> - no examples provided. The model autonomously generates a reasoning chain. A quick, easy way to boost performance that works surprisingly well with capable models.</div>
+    <div class="card a"><h3>Few-Shot CoT</h3>For more complex or novel problems: provide one or more complete, worked-out examples (question, detailed Chain of Thought, final answer). The model learns the specific format and style of reasoning you expect - more reliable than zero-shot, especially for specialized domains.</div>
+  </div>
+  <div class="take"><b>CoT as a debugging tool &amp; its impact:</b> when an agent behaves incorrectly, examine the CoT trace to pinpoint the exact moment its logic went wrong. CoT unlocked massive performance gains across benchmarks (arithmetic, commonsense reasoning, symbolic logic) - in some cases taking models from near-chance to state-of-the-art. <b>Its limit:</b> reasoning happens entirely inside the LLM's "head" - it can't access current information or use external tools. To build truly useful agents, we must give them the ability to gather new information and take actions.</div>
+</section>
+
+<!-- ===== TAB 3 : REACT FRAMEWORK ===== -->
+<section class="panel" id="t3">
+  <span class="deckbadge d1">Agentic AI · ReAct Framework</span>
+  <div class="phead"><span class="ico">🔁</span><h2>The ReAct Framework: Uniting Thought &amp; Action</h2></div>
+  <p class="pintro">Chain of Thought improved reasoning, but reasoning alone is not enough - <b>an agent must act.</b> The next major breakthrough combined step-by-step reasoning with the ability to take actions in the world. ReAct (Reason and Act) bridges this gap, interleaving step-by-step reasoning with taking actions.</p>
+
+  <div class="flow">
+    <span class="node dark">Think<br><small style="font-weight:400">LLM generates a "Thought" and decides on a tool ("Action")</small></span><span class="arw">→</span>
+    <span class="node">Act<br><small style="font-weight:400">system parses the action and executes the tool</small></span><span class="arw">→</span>
+    <span class="node g">Observe<br><small style="font-weight:400">result becomes the "Observation" and is added to history</small></span><span class="arw">↺</span>
+  </div>
+  <p class="mini">This loop continues until the agent concludes the task is finished.</p>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card b"><h3>The ReAct prompt</h3>The magic that makes the loop work: it specifies available tools and their descriptions, instructs the LLM to use the "Thought, Action, Observation" structure, provides examples of that structure, and constrains output into a machine-readable format. Code can then parse the "Action:" line, execute the tool, and return observations.</div>
+    <div class="card g"><h3>ReAct and error handling</h3>A key strength is natural error handling: if a tool returns an error, it becomes the "Observation", the agent sees this error in its next "Think" step, and it can reason about the failure and adapt its approach - <i>"The search tool failed. I will try the backup_search tool instead."</i> This ability to react to failure and re-plan creates robust systems.</div>
+  </div>
+
+  <h3 style="margin-top:16px">CoT alone vs. ReAct</h3>
+  <div class="grid g2">
+    <div class="card r"><h3>CoT Alone</h3><ul><li>Trapped in its own head</li><li>Limited to existing knowledge</li><li>Cannot gather new information</li><li>Rigid, upfront planning</li></ul></div>
+    <div class="card g"><h3>ReAct</h3><ul><li>Can react and adapt to feedback</li><li>Uses tools to gather new information</li><li>Overcomes knowledge gaps</li><li>Flexible problem-solving</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:16px">Planning patterns &amp; the fragile bridge of tool use</h3>
+  <div class="grid g2">
+    <div class="card a"><h3>"Plan and Execute" pattern</h3><b>Phase 1 - Planning:</b> a single LLM call generates a complete, numbered list of all steps required. <b>Phase 2 - Execution:</b> the agent takes the static list and executes steps one by one.
+      <div class="mini"><b>Its major flaw:</b> it's not adaptive - assumes the world won't change, can't recover if tools fail, can't adapt if new info makes the plan obsolete, locked into the initial plan. Unsuitable for complex or dynamic environments.</div></div>
+    <div class="card b"><h3>Classical vs. LLM-based planning</h3><b>Classical AI planning:</b> formal, mathematical process; rigid logical language; must describe the entire world model; brittle and labor-intensive. <b>LLM-based planning:</b> leverages common-sense knowledge; uses natural language; no formal world model needed; flexible but not guaranteed optimal.</div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card r"><h3>The fragile bridge of tool use</h3>An agent's tools are its bridge to the real world, but the bridge can be fragile: many points of failure - the LLM may generate invalid tool calls, code may misinterpret the LLM's intent, external services may fail. A brilliant reasoner is useless if its connection to the world is flaky. Making tool use robust is a core engineering discipline.</div>
+    <div class="card g"><h3>The power of function-calling models</h3><b>Text completion:</b> LLM outputs a raw string that needs parsing (<code>search("weather in Boston")</code>) - prone to format errors. <b>Function calling:</b> LLM outputs a structured JSON object (<code>{"name":"search","arguments":{"query":"weather in Boston"}}</code>) - guaranteed valid according to a schema. Function-calling models make tool use more reliable.</div>
+  </div>
+  <p class="mini" style="margin-top:8px"><b>The role of the prompt in ReAct:</b> the system prompt acts as the agent's "operating system" - "You have access to the following tools...", "To use a tool, use the format Action:...", "The result will be in an Observation: block...", "When you have the final answer, use the format Final Answer:...". The quality of this instructional prompt is the primary determinant of the agent's reliability.</p>
+</section>
+
+<!-- ===== TAB 4 : TRACE ===== -->
+<section class="panel" id="t4">
+  <span class="deckbadge d1">Agentic AI · Detailed Trace</span>
+  <div class="phead"><span class="ico">🔍</span><h2>A ReAct Agent Solving a Problem</h2></div>
+  <p class="pintro"><b>The goal:</b> "What is the age of the person who directed the movie 'Inception', raised to the power of 0.43?" <b>Available tools:</b> <code>search(query)</code> - searches the web; <code>calculator(expression)</code> - evaluates math. This problem requires both knowledge retrieval and calculation - perfect for demonstrating ReAct.</p>
+
+  <div class="steprow">
+    <div class="step"><span class="n">1</span><strong>Loop 1</strong><small><b>Thought:</b> find who directed Inception, then their age, then calculate age^0.43. <b>Action:</b> <code>search("who directed the movie Inception")</code>.</small></div>
+    <div class="step"><span class="n">2</span><strong>Loop 2</strong><small><b>Obs:</b> "Christopher Nolan directed Inception." <b>Thought:</b> now I need his age. <b>Action:</b> <code>search("Christopher Nolan age")</code>.</small></div>
+    <div class="step"><span class="n">3</span><strong>Loop 3</strong><small><b>Obs:</b> "Born July 30, 1970, making him 54 years old." <b>Thought:</b> calculate 54 raised to 0.43. <b>Action:</b> <code>calculator("54**0.43")</code>.</small></div>
+    <div class="step"><span class="n">4</span><strong>Loop 4</strong><small><b>Obs:</b> "5.039..." <b>Thought:</b> I have the answer. <b>Final Answer:</b> the age of Nolan raised to 0.43 is approximately 5.039.</small></div>
+  </div>
+  <p class="mini">At each loop the system parses the "Action" line and calls the tool; the agent is re-prompted with the original query plus the growing history. In Loop 3 it correctly decides to use the calculator rather than attempting the math itself. In Loop 4 it recognizes the task is complete and generates a "Final Answer" instead of another "Action", terminating the loop.</p>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card b"><h3>The power of the trace</h3>The step-by-step trace is the single most important tool for <b>debugging an agent</b>: when an agent fails you don't have a traditional stack trace, but reading the "internal monologue" reveals the agent's intent, lets you pinpoint exactly where logic went wrong, and identify misunderstandings, wrong tool choices, or misinterpreted observations. The trace makes the agent's mind transparent.</div>
+    <div class="card g"><h3>CoT for agents: the "Thought" step</h3>Chain of Thought is the foundation of the agent's "internal monologue": we instruct the agent to use CoT before it acts - the "Thought" step <i>is</i> a Chain of Thought. <i>"The user wants to know the weather. I have a get_weather tool. Therefore, my next action should be to call get_weather with the user's location."</i> This explicit reasoning makes the agent's behavior transparent and debuggable.</div>
+  </div>
+</section>
+
+<!-- ===== TAB 5 : AGENT ARCHITECTURES ===== -->
+<section class="panel" id="t5">
+  <span class="deckbadge d1">Agentic AI · Agent Architectures</span>
+  <div class="phead"><span class="ico">🏛️</span><h2>Blueprints for Intelligence</h2></div>
+  <p class="pintro">The ReAct loop provides the fundamental cognitive engine, but how does it fit into a larger architecture - how do we structure the agent's beliefs, manage long-term goals, and implement memory? Agent architectures have evolved from formal symbolic designs to flexible LLM-based approaches; principles from classic designs remain relevant, and hybrid approaches combine the strengths of both worlds.</p>
+
+  <h3>The Belief-Desire-Intention (BDI) model</h3>
+  <div class="grid g3">
+    <div class="card b"><h3>Beliefs</h3>The agent's knowledge about the world, updated continuously from percepts. <span class="mini">(LLM era: implemented as memory in a vector database; updated as the agent learns.)</span></div>
+    <div class="card b"><h3>Desires</h3>High-level, long-term goals - what the agent wants to achieve. <span class="mini">(LLM era: specified in the system prompt - high-level goals and constraints.)</span></div>
+    <div class="card b"><h3>Intentions</h3>Desires the agent has committed to - currently active plans. <span class="mini">(LLM era: managed by the ReAct loop - active plans being executed.)</span></div>
+  </div>
+  <p class="mini">This influential blueprint from symbolic AI provides a structured way to model an agent's mental states, and it maps well to modern LLM-based agents.</p>
+
+  <h3 style="margin-top:16px">LLM-based architectures: the core components</h3>
+  <div class="grid g4">
+    <div class="card t"><h3>LLM Brain</h3>The central reasoning engine.</div>
+    <div class="card t"><h3>Memory Module</h3>Ability to recall past events and learned information.</div>
+    <div class="card t"><h3>Planning Module</h3>Decomposing high-level goals into actionable steps.</div>
+    <div class="card t"><h3>Toolbox</h3>Actions the agent can take in the world.</div>
+  </div>
+  <p class="mini">The design of these modules and their interactions is the art of agent architecture.</p>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card b"><h3>The Memory Module</h3><b>Short-term:</b> the context window, history of the current task - limited capacity, automatically accessible. <b>Long-term:</b> an external vector database - persistent across sessions, virtually unlimited capacity, requires a retrieval mechanism.<div class="mini">A key challenge is building a "memory controller" that manages what to store and retrieve.</div></div>
+    <div class="card b"><h3>The Planning Module</h3><b>Simple approach:</b> a single LLM call in the "Plan and Execute" pattern. <b>Advanced approach:</b> iterative planning - create an initial high-level plan, use the ReAct loop to execute each step, re-plan and adapt based on observations. This combines strategic foresight with tactical flexibility.</div>
+    <div class="card b"><h3>The Toolbox</h3>Defines what the agent can do: RAG retriever (internal knowledge), code interpreter (data analysis), API clients (external services), web browser (website interaction), email and calendar tools.<div class="mini">Tool design - especially docstrings and reliability - is a core part of architectural design; the architecture is useless without the right capabilities.</div></div>
+  </div>
+
+  <h3 style="margin-top:16px">Developer's checklist for reliable tools</h3>
+  <div class="grid g3">
+    <div class="card"><b>Clear Docstring</b><div class="mini">Precise description of what the tool does and how to use it.</div></div>
+    <div class="card"><b>Function-Calling Model</b><div class="mini">Use models fine-tuned for structured tool calls.</div></div>
+    <div class="card"><b>Robust Validation</b><div class="mini">Validate all inputs before processing.</div></div>
+    <div class="card"><b>Exception Handling</b><div class="mini">Gracefully handle all potential errors.</div></div>
+    <div class="card"><b>Idempotent Design</b><div class="mini">Repeated calls with the same parameters should be safe.</div></div>
+    <div class="card"><b>Confirmation Steps</b><div class="mini">Add verification for destructive actions.</div></div>
+  </div>
+</section>
+
+<!-- ===== TAB 6 : ADVANCED PARADIGMS ===== -->
+<section class="panel" id="t6">
+  <span class="deckbadge d1">Agentic AI · Advanced Paradigms</span>
+  <div class="phead"><span class="ico">🌳</span><h2>Frontier Techniques &amp; Evaluation</h2></div>
+  <p class="pintro">ReAct provides the fundamental control loop for modern agents, but it's not the final word. Researchers are exploring more sophisticated reasoning patterns, better planning approaches, and improved evaluation methods.</p>
+
+  <div class="grid g2">
+    <div class="card r"><h3>Linear Reasoning (e.g. ReAct)</h3>Follows one path - and fails if that path is flawed.</div>
+    <div class="card g"><h3>Branching Exploration</h3>Explores multiple paths and can backtrack from dead ends.</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card t"><h3>Tree of Thoughts (ToT)</h3>Enables more robust reasoning: (1) generate multiple possible thoughts or reasoning steps, (2) use the LLM to evaluate and score each branch, (3) expand only the most promising branches, (4) continue this process of generation, evaluation, and search. This allows exploration of a wider solution space and backtracking from dead ends - particularly effective for complex planning and puzzle-solving tasks.</div>
+    <div class="card b"><h3>Self-Correction / Self-Critique</h3>Improves output quality through reflection: (1) the agent generates an initial plan or solution, (2) before execution the plan is fed back to the LLM, (3) a new prompt asks it to act as a critic - "Find the flaws in this plan", (4) the agent identifies problems with its own work, (5) the original plan is revised based on the critique. This reflective process significantly improves quality and robustness before execution.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Evaluating agents</h3>
+  <p class="mini"><b>The challenge:</b> agent behavior is non-deterministic and can change with every run; autonomy and creativity make traditional testing difficult. This is one of the most significant challenges in agent development.</p>
+  <div class="grid g3">
+    <div class="card p"><h3>The "AI Judge" pattern</h3>For subjective aspects of performance, use a powerful, state-of-the-art LLM as a proxy for human evaluation. Provide the judge with the agent's output, a detailed evaluation rubric, and a request for a score (e.g. 1-10) plus qualitative assessment. Not perfect, but allows scalable, nuanced evaluation.</div>
+    <div class="card a"><h3>The need for human evaluation</h3>Automated metrics cannot completely replace human judgment. Only humans can effectively evaluate tone and communication style, common sense reasoning, alignment with subtle human preferences, and overall helpfulness. Automated evaluation shows if an agent is <i>technically correct</i>; human evaluation reveals if it's <i>actually helpful.</i></div>
+    <div class="card b"><h3>A blended evaluation strategy</h3>(1) <b>Human Evaluation</b> - targeted qualitative assessment from experts and end-users. (2) <b>AI-based Judges</b> - scalable evaluation of end-to-end performance across many tasks. (3) <b>Automated Tests</b> - unit and integration tests for tools and deterministic components. This combination gives the most comprehensive picture of agent quality.</div>
+  </div>
+
+  <h3 style="margin-top:16px">When to use which paradigm</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Paradigm</th><th>When to use</th><th>Advantages</th><th>Limitations</th></tr>
+    <tr><td>Chain of Thought</td><td>Self-contained reasoning tasks</td><td>Fast, simple implementation</td><td>No tool use, limited to model knowledge</td></tr>
+    <tr><td>ReAct</td><td>When any external tool is needed</td><td>Flexible, adaptive, can use tools</td><td>Linear reasoning path</td></tr>
+    <tr><td>Tree of Thoughts</td><td>Complex problems with high cost of failure</td><td>Explores multiple paths, more robust</td><td>Computationally expensive, complex implementation</td></tr>
+    <tr><td>Self-Critique</td><td>When output quality is critical</td><td>Improves quality through reflection</td><td>Additional LLM calls, slower</td></tr>
+  </table>
+  </div>
+  <div class="take blue"><b>Module recap:</b> Reasoning focuses on immediate steps while planning creates sequences of future actions · Chain of Thought improves reasoning through step-by-step thinking · the ReAct loop interleaves reasoning with action in a dynamic cycle · agent architectures (BDI to modern LLM-based designs) structure an agent's mind · and a blended strategy (automated tests, AI judges, human assessment) evaluates it. Next: multi-agent systems.</div>
+</section>
+
+<!-- ===== TAB 7 : MCP ===== -->
+<section class="panel" id="t7">
+  <span class="deckbadge d2">Understanding Model Context Protocols (MCP)</span>
+  <div class="phead"><span class="ico">🔌</span><h2>The Model Context Protocol</h2></div>
+  <p class="pintro">Traditional LLMs are fantastic at generating text but have no inherent ability to interact with the real world - they can't access live data, run software, or execute meaningful tasks. This isolation creates a fundamental barrier between AI understanding and AI action: the core challenge we call the <b>"agency problem."</b></p>
+
+  <div class="grid g2">
+    <div class="card r"><h3>Chatbot</h3>Pre-programmed, flowchart, limited.</div>
+    <div class="card g"><h3>AI Agent</h3>Learning, autonomous, adaptive.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Introducing Model Context Protocol</h3>
+  <p>MCP is a transformative solution - an open standard that provides a consistent, predictable way for LLMs to interface with external resources.</p>
+  <div class="grid g2">
+    <div class="card b"><h3>Universal Connection</h3>Like a USB-C port for AI systems, MCP creates standardized connections between language models and external tools.</div>
+    <div class="card b"><h3>Real-World Action</h3>Transforms passive text generators into active agents capable of booking flights, managing projects, and executing complex workflows.</div>
+  </div>
+  <p class="mini"><b>What are MCPs?</b> A <b>structured methodology</b> (a set of rules and conventions for managing information sent to AI models), like an <b>expert briefing</b> (a comprehensive dossier to an expert before they tackle a task), and an <b>architectural blueprint</b> that transforms forgetful LLMs into coherent, consistent AI partners.</p>
+
+  <h3 style="margin-top:16px">The three pillars of MCP</h3>
+  <div class="grid g3">
+    <div class="card t"><h3>Resources</h3>Static data sets that agents can read from - documents, calendars, database records, user preferences, configuration files. These provide the contextual foundation for intelligent decision-making.</div>
+    <div class="card t"><h3>Tools</h3>Enabling models to interact with external systems and perform actionable functions with clear definitions. These are the hands that allow agents to manipulate the external world.</div>
+    <div class="card t"><h3>Prompts</h3>Structured templates and guidance that ensure agents interact with tools correctly. They provide formatting rules and response-handling patterns for consistent behavior.</div>
+  </div>
+
+  <h3 style="margin-top:16px">MCP vs. traditional tool calling</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Feature</th><th>Tool Function Calling</th><th>Model Context Protocol (MCP)</th></tr>
+    <tr><td>Standardization</td><td>Proprietary and vendor-specific; format differs across LLM providers</td><td>An open, standardized protocol, promoting interoperability between different LLMs and tools</td></tr>
+    <tr><td>Scope</td><td>A direct mechanism for an LLM to request execution of a specific, predefined function</td><td>A broader framework for how LLMs and external tools discover and communicate with each other</td></tr>
+    <tr><td>Architecture</td><td>A one-to-one interaction between the LLM and the application's tool-handling logic</td><td>A client-server architecture where LLM-powered applications (clients) connect to various MCP servers (tools)</td></tr>
+    <tr><td>Discovery</td><td>The LLM is explicitly told which tools are available in a specific conversation</td><td>Enables dynamic discovery - an MCP client can query a server to see what capabilities it offers</td></tr>
+    <tr><td>Reusability</td><td>Tool integrations are often tightly coupled with the specific application and LLM</td><td>Promotes reusable, standalone "MCP servers" accessible by any compliant application</td></tr>
+  </table>
+  </div>
+  <p class="mini">Source: Agentic Design Patterns. <b>Envisioned architecture:</b> Prompt → MCP Client (Agent) → MCP Server → Tools / APIs / Legacy Services / Data Services / Wrappers, with Output returned to the User.</p>
+</section>
+
+<!-- ===== TAB 8 : MCP IN PRACTICE ===== -->
+<section class="panel" id="t8">
+  <span class="deckbadge d2">Understanding MCP · In Practice</span>
+  <div class="phead"><span class="ico">⚙️</span><h2>MCP in Practice</h2></div>
+  <p class="pintro">A real agentic workflow: <b>"Find all Q4 sales figures for the Southeast region and email them to Jane."</b></p>
+
+  <div class="steprow">
+    <div class="step"><span class="n">01</span><strong>User Request Processing</strong><small>Agent receives the natural-language request and begins internal reasoning using Chain-of-Thought to break down the task requirements.</small></div>
+    <div class="step"><span class="n">02</span><strong>Tool Discovery</strong><small>MCP client queries available servers, finding a "SalesDatabase" server with a <code>get_sales_data</code> tool and an "EmailService" server with <code>send_email</code>.</small></div>
+    <div class="step"><span class="n">03</span><strong>Data Retrieval</strong><small>Agent invokes <code>get_sales_data</code> with parameters "Q4" and "Southeast"; the server translates to a database query and returns structured JSON.</small></div>
+    <div class="step"><span class="n">04</span><strong>Action Execution</strong><small>Agent processes the returned data, creates a summary, then invokes <code>send_email</code> with recipient, subject, and formatted content.</small></div>
+  </div>
+
+  <h3 style="margin-top:16px">Key influencers of MCP suitability</h3>
+  <div class="grid g3">
+    <div class="card b"><b>Components</b><div class="mini">MCP standardizes three elements: Resources (static data like files), Tools (executable functions), Prompts (interaction templates).</div></div>
+    <div class="card b"><b>Discoverability</b><div class="mini">Agents can dynamically query servers to "discover" new tools and resources, adapting to new capabilities on the fly.</div></div>
+    <div class="card b"><b>Security</b><div class="mini">Robust authentication and authorization are essential to control which clients can access servers and what actions they can perform.</div></div>
+    <div class="card b"><b>Implementation</b><div class="mini">SDKs from providers like Anthropic are simplifying development by abstracting away boilerplate code.</div></div>
+    <div class="card b"><b>Error Handling</b><div class="mini">The protocol defines how errors are communicated back to the LLM, enabling the agent to handle failures and try alternatives.</div></div>
+    <div class="card b"><b>Deployment</b><div class="mini">Servers can be local (for security and speed) or remote (for shared access).</div></div>
+  </div>
+
+  <h3 style="margin-top:16px">Benefits &amp; enabled capabilities</h3>
+  <div class="grid g3">
+    <div class="card g"><h3>Benefits of a protocol-driven approach</h3><ul><li><b>Reliability</b> - consistent, predictable outputs for business applications</li><li><b>Enhanced Capabilities</b> - tool integration transforms LLMs into active agents</li><li><b>Improved Accuracy</b> - RAG integration grounds models in factual, real-time data</li><li><b>Simplified Debugging</b> - structured logs provide clear audit trails</li><li><b>Accelerated Development</b> - reusable blueprints for context management</li></ul></div>
+    <div class="card t"><h3>Key enabled capabilities</h3><ul><li><b>Real-Time Intelligence</b> - agents work with live, current data rather than pre-trained knowledge</li><li><b>Modular Architecture</b> - swapping servers doesn't require agent logic changes</li><li><b>Scalable Integration</b> - a single implementation works across unlimited external services</li></ul></div>
+    <div class="card b"><h3>Real-world applications</h3><ul><li><b>Enterprise Integration</b> - CRM, ERP, internal APIs for customer service, sales reporting, operations</li><li><b>Generative Media</b> - command Imagen and Veo to create images and videos from prompts</li><li><b>Financial Services</b> - connect to live market data, risk tools, and trading platforms</li><li><b>IoT &amp; Physical World</b> - control smart homes and industrial facilities, environmental monitoring, security systems</li></ul></div>
+  </div>
+
+  <div class="take blue"><b>The future &amp; enabling true AI agency:</b> MCPs point toward industry standardization (HTTP-like standards), multi-agent systems (teams collaborating cross-system), efficient context management, and on-device integration. MCP <b>bridges the gap</b> (isolated LLMs into connected agents), provides a <b>universal standard</b> (consistent integrations across unlimited services), and is <b>future-ready</b> (a foundation for multi-agent ecosystems). <b>Key takeaways:</b> MCP is an open standard for standardized communication between LLMs and external applications/data/tools; it employs a client-server architecture defining methods for exposing and consuming resources, prompts, and tools; tools are in development to simplify building MCP servers (particularly for Python); and it enables LLMs and agents to interact with real-world systems, access dynamic information, and perform actions beyond text generation.</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Week 8 recap - Planning &amp; Reasoning Mechanisms · built from the Week 8 slide decks (Agentic AI: Planning and Reasoning Mechanisms, Understanding Model Context Protocols) · for study and recap use.</div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
