@@ -5,6 +5,7 @@ __pycache__/
 
 # Local IDE/tool state
 .codesight/
+.agents/
 
 # Local credentials
 projects/DualLens_Analytics/config.json

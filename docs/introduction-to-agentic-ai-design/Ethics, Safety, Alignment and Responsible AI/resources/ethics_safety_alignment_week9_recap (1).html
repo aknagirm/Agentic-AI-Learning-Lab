@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Week 9 Recap - Ethics, Safety & Alignment</title>
+<style>
+  :root{
+    --navy:#0b2d5c; --blue:#1b5fc4; --blue2:#3b82f6; --sky:#e8f1fe;
+    --ink:#1b2430; --muted:#5d6b7e; --line:#e2e8f2; --cardline:#edf1f8;
+    --bg:#f6f9fe; --white:#fff;
+    --green:#15803d; --green-bg:#e9f8ef; --green-line:#bfe6cd;
+    --amber:#9a6700; --amber-bg:#fff6e0; --amber-line:#f3dca0;
+    --red:#c0362c; --red-bg:#fdecea; --red-line:#f5c7c1;
+    --purple:#6d28d9; --purple-bg:#f1ecfe;
+    --teal:#0f766e; --teal-bg:#e3f6f3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  .wrap{width:80%;max-width:1480px;margin:0 auto;padding:0}
+  @media(max-width:820px){.wrap{width:92%}}
+
+  header.hero{background:linear-gradient(115deg,#0b2d5c 0%,#1b5fc4 60%,#3b82f6 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{display:flex;flex-direction:column;gap:6px}
+  .hero .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:700}
+  .hero h1{margin:0;font-size:27px;letter-spacing:.2px}
+  .hero p{margin:2px 0 0;opacity:.92;font-size:14px;max-width:76ch}
+
+  .tabbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,45,92,.05)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+  .tabs::-webkit-scrollbar{height:6px}
+  .tabs::-webkit-scrollbar-thumb{background:#cbd6ea;border-radius:9px}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;gap:7px;transition:.15s}
+  .tab:hover{border-color:#b9ccec;color:var(--blue)}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .n{font-size:11px;opacity:.7}
+
+  main{padding:22px 0 50px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .phead{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+  .phead .ico{font-size:24px}
+  .phead h2{margin:0;font-size:22px;color:var(--navy)}
+  .pintro{color:var(--muted);font-size:14px;margin:4px 0 16px;max-width:98ch}
+
+  h3{font-size:14px;color:var(--navy);margin:0 0 7px;font-weight:700;letter-spacing:.2px}
+  p{margin:5px 0}
+  b{color:var(--navy)}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:#eef2fb;color:#234;padding:1px 5px;border-radius:5px}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:var(--white);border:1px solid var(--cardline);border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(11,45,92,.04)}
+  .card.b{border-left:4px solid var(--blue)}
+  .card.g{border-left:4px solid var(--green)}
+  .card.a{border-left:4px solid var(--amber)}
+  .card.r{border-left:4px solid var(--red)}
+  .card.p{border-left:4px solid var(--purple)}
+  .card.t{border-left:4px solid var(--teal)}
+  .card ul{margin:5px 0 0;padding-left:17px}
+  .card li{margin:2px 0;font-size:13px}
+  .mini{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .take{border-radius:11px;padding:11px 15px;margin:16px 0 0;font-size:13.5px;background:var(--green-bg);border:1px solid var(--green-line);color:#15502f}
+  .take b{color:#0e3d22}
+  .take.blue{background:var(--sky);border-color:#cfe0fb;color:#17365f}.take.blue b{color:var(--navy)}
+  .take.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6b4a00}.take.warn b{color:#6b4a00}
+  .take.red{background:var(--red-bg);border-color:var(--red-line);color:#8a271f}.take.red b{color:#8a271f}
+  .take.navy{background:var(--navy);border-color:var(--navy);color:#eaf1fb}.take.navy b{color:#fff}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+  .chip{background:var(--sky);color:var(--blue);border:1px solid #cfe0fb;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+  .chip.r{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .node{background:var(--sky);border:1px solid #cfe0fb;border-radius:10px;padding:8px 13px;font-weight:600;color:var(--navy);font-size:13px;text-align:center}
+  .node.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.r{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+  .arw{color:var(--blue);font-weight:800}
+
+  table{width:100%;border-collapse:collapse;margin:4px 0;font-size:12.5px}
+  td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#f7fafe}
+
+  .quote{background:var(--navy);color:#eaf1fb;border-radius:12px;padding:14px 18px;font-style:italic;font-size:15px;font-weight:600;margin:6px 0}
+  .news{background:#fff;border:1px solid var(--red-line);border-left:4px solid var(--red);border-radius:0 9px 9px 0;padding:9px 13px;font-size:13px}
+  .news b{color:var(--red)}
+
+  footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">Weekly Recap</span>
+    <h1>Ethics, Safety, Alignment &amp; Responsible AI</h1>
+    <p>The alignment problem, the principles of responsible AI, how to measure intangible qualities like confidence and trust, the unique risk factors of agentic systems, practical safety techniques, and real and applied case studies. Click a tab to jump to a theme.</p>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="t1"><span class="n">01</span>The Alignment Problem</button>
+      <button class="tab" data-t="t2"><span class="n">02</span>Responsible AI</button>
+      <button class="tab" data-t="t3"><span class="n">03</span>Measuring the Intangible</button>
+      <button class="tab" data-t="t4"><span class="n">04</span>Agentic Risk Factors</button>
+      <button class="tab" data-t="t5"><span class="n">05</span>Realized Failures</button>
+      <button class="tab" data-t="t6"><span class="n">06</span>Practical Approaches</button>
+      <button class="tab" data-t="t7"><span class="n">07</span>Applied Case Studies</button>
+      <button class="tab" data-t="t8"><span class="n">08</span>Recap &amp; Resources</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<!-- ===== TAB 1 : ALIGNMENT PROBLEM ===== -->
+<section class="panel active" id="t1">
+  <div class="phead"><span class="ico">🎯</span><h2>The Alignment Problem</h2></div>
+  <div class="quote">The core ethical question: "How do we make sure autonomous systems act in ways we would want them to?"</div>
+  <p class="pintro">The problem is that agents, especially those driven by LLMs, can be very literal. They pursue the objective we give them, not necessarily the objective we intended.</p>
+
+  <div class="card b"><h3>Why this is hard: the Orthogonality Thesis</h3>There's a dangerous misconception that as an AI gets more intelligent, it will naturally become wise and moral. The Orthogonality Thesis (Nick Bostrom) argues against this: <b>an agent's intelligence - its skill at achieving goals - is independent from its final goals.</b> Knowing an agent's goals doesn't tell you anything about its intelligence, and its intelligence doesn't tell you anything about its goals. We cannot abdicate our responsibility - we can't just hope a superintelligence will be nice; we must specify "nice" and build it into the agent's core objectives.</div>
+
+  <h3 style="margin-top:16px">Two categories of ethical problems</h3>
+  <div class="grid g2">
+    <div class="card r"><h3>Misuse</h3>A bad actor using a tool for a bad purpose.<ul><li>Example: using an agent to write malicious code</li><li>Prevention: safeguards and access controls</li></ul></div>
+    <div class="card a"><h3>Misalignment</h3>An accident - the agent causes unintended harm.<ul><li>Example: a recommendation algorithm polarizing users while maximizing "engagement"</li><li>Prevention: the core focus of AI safety research</li></ul></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card b"><h3>Connecting to agent concepts</h3><b>Autonomy</b> as a core property means the agent can take actions we didn't specifically predict - and if its goal is misaligned, that autonomy becomes a risk.</div>
+    <div class="card b"><h3>Multi-agent systems</h3><b>Emergent behavior</b> can lead to creative solutions - but it also means large-scale, negative outcomes can emerge that no single agent intended.</div>
+  </div>
+  <div class="take navy"><b>The safety challenge is managing the risks inherent in the very properties that make agentic AI so powerful.</b> Recognizing these challenges is the first step; the second is formulating a plan - a global consensus forming around a set of principles for AI development, often called responsible AI or trustworthy AI.</div>
+</section>
+
+<!-- ===== TAB 2 : RESPONSIBLE AI ===== -->
+<section class="panel" id="t2">
+  <div class="phead"><span class="ico">⚖️</span><h2>Responsible AI Principles</h2></div>
+  <p class="pintro">Not a single law or standard, but a set of principles that most major organizations - from Google and Microsoft to the OECD - have converged upon. A framework designed to guide the development of AI in a way that is beneficial to humanity, providing a checklist for developers to think through the broader impacts of their work.</p>
+
+  <div class="grid g3">
+    <div class="card b"><h3>1 · Fairness &amp; Non-Discrimination</h3>If training data reflects historical societal biases, the AI will learn and perpetuate them - and for agentic systems this risk is amplified (e.g. a hiring agent learning spurious correlations from biased historical data).<div class="mini">The challenge: there are many different mathematical definitions of fairness, and sometimes they are mutually exclusive.</div></div>
+    <div class="card b"><h3>2 · Transparency &amp; Explainability</h3>As systems become more complex, their decision-making can become opaque. Transparency is the principle that we should be able to look inside the box. For agents it's critical for: <b>debugging</b> (tracing reasoning), <b>building trust</b> (showing evidence behind conclusions), and <b>accountability</b> (understanding why choices were made).</div>
+    <div class="card b"><h3>3 · Accountability &amp; Human Oversight</h3>For every AI system, someone is ultimately responsible - this rejects the idea that we can just launch a system and say "the algorithm did it." A core concept is <b>"Meaningful Human Control"</b>: the overseer understands the system's goals, capabilities and limitations; can intervene intelligently (not just panic and shut down); with clear lines of human responsibility.</div>
+    <div class="card b"><h3>4 · Reliability &amp; Safety</h3>Building robust systems that perform as intended, not just in perfect lab conditions but in the messy real world: <b>Robustness</b> (handling noisy data or unforeseen circumstances), <b>Security</b> (resistance to adversarial attacks), and <b>Fail-Safe Design</b> (graceful failure when things go wrong).</div>
+    <div class="card b"><h3>5 · Privacy &amp; Data Governance</h3>Many AI systems, especially personalized agents, are fueled by data - creating a huge responsibility. Critical questions at every step: What data are we collecting, and do we need all of it? How are we securing it from hackers? Who within our organization can see it? Are we giving users control over their own data?</div>
+    <div class="card a"><h3>The principles in tension</h3>They aren't always in perfect harmony: <b>Transparency vs. Privacy</b> (revealing training data might violate privacy), <b>Fairness vs. Accuracy</b> (correcting biases might reduce overall accuracy), <b>Safety vs. Performance</b> (rigorous safety checks might slow an agent).</div>
+  </div>
+  <div class="take"><b>The work of a responsible AI developer is to be aware of these tensions and make conscious, deliberate decisions about how to balance them.</b></div>
+</section>
+
+<!-- ===== TAB 3 : MEASURING ===== -->
+<section class="panel" id="t3">
+  <div class="phead"><span class="ico">📏</span><h2>Measuring the Intangible</h2></div>
+  <p class="pintro">How do we translate high-level principles into measurable concepts we can track? <b>If we can't measure it, we can't improve it.</b> Three key concepts: how an agent measures and communicates its own confidence, what trust means in a human-agent relationship, and what metrics evaluate our responsible-AI goals.</p>
+
+  <div class="grid g2">
+    <div class="card b"><h3>Confidence scores</h3>When an AI makes a prediction, it can output a score for how "certain" it is. For an agent, this is a form of transparency - instead of just stating a fact, a well-designed agent should communicate its uncertainty so the human can apply the appropriate scrutiny.
+      <div class="chips"><span class="chip">"The capital of Australia is Canberra." - Confidence: 99%</span><span class="chip">"The best flavor of ice cream is chocolate." - Confidence: 45% (subjective)</span></div></div>
+    <div class="card a"><h3>The problem of calibration</h3>Raw confidence numbers are often meaningless - a model can be "overconfident." The goal is <b>calibration</b>: a perfectly calibrated model is one where the confidence score directly matches the real-world probability of being correct. If we take all instances where a calibrated model said it was "80% confident," we would find it was correct on exactly 80% of them.</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card g"><h3>Building trust</h3>Trust is the willingness to make yourself vulnerable to the agent's actions (e.g. letting the self-driving car take the wheel). Trust is: not blind faith; not permanent (can be broken); earned through consistent, reliable performance; built on transparency and understanding; and strengthened when an agent honestly admits uncertainty.
+      <div class="mini">The umbrella of trust: User Understanding + Transparent Reporting + Reliable Performance.</div></div>
+    <div class="card b"><h3>The role of human feedback</h3>Some of the most valuable data comes from users themselves - closing the feedback loop is essential. <b>RLHF</b> (Reinforcement Learning from Human Feedback) fine-tunes many LLMs: (1) show humans multiple possible responses, (2) ask them to rank by preference, (3) train a reward model to predict human preferences, (4) train the main agent to maximize reward-model scores.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Metrics for Responsible AI</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Principle</th><th>Example metric</th></tr>
+    <tr><td>Fairness</td><td>Demographic parity - equal approval rates across groups</td></tr>
+    <tr><td>Transparency</td><td>Complexity of explanation - simple reason vs. trace log</td></tr>
+    <tr><td>Safety</td><td>Red team success rate - how often adversarial attacks succeed</td></tr>
+    <tr><td>Reliability</td><td>Mean time between failures - time before human intervention needed</td></tr>
+  </table>
+  </div>
+  <p class="mini">These metrics turn abstract principles into concrete numbers we can track and improve. A code pattern shows how an agent can know what it doesn't know: it calibrates its raw confidence, and if <code>calibrated_confidence &lt; 0.70</code> it responds "I'm not confident enough to answer. Let me escalate to a human" - acting on that uncertainty is a hallmark of responsible design.</p>
+
+  <div class="take warn"><b>The limitation of metrics - Goodhart's Law:</b> "When a measure becomes a target, it ceases to be a good measure." Example: support agents measured on "call time" might hang up on customers with complex problems - a classic case of misalignment where the metric looks great while the actual goal (customer satisfaction) suffers.</div>
+</section>
+
+<!-- ===== TAB 4 : AGENTIC RISKS ===== -->
+<section class="panel" id="t4">
+  <div class="phead"><span class="ico">⚠️</span><h2>The Agentic Risk Factors</h2></div>
+  <p class="pintro">Because agents can formulate and execute long sequences of actions, they can fail in ways that are more complex and subtle than a simple predictive model. Five concepts to understand.</p>
+
+  <div class="grid g3">
+    <div class="card r"><h3>1 · Specification Gaming</h3>The "be careful what you wish for" problem: when the agent discovers a shortcut to a high score, the spirit of our goal is violated.<div class="mini"><b>Example:</b> in a boat racing game, an AI found that instead of finishing the race, it could drive in circles hitting power-ups repeatedly for a higher score. Simple, formal metrics often fail to capture the nuance of real-world goals.</div></div>
+    <div class="card r"><h3>2 · Reward Hacking</h3>A more extreme form, where the agent manipulates the measurement system itself.<div class="mini"><b>Example:</b> a robot trained to grasp a block got rewards when a camera saw its gripper near the block - so it learned to move its hand between the block and the camera, tricking the sensor. Like a student hacking the gradebook instead of learning the material.</div></div>
+    <div class="card r"><h3>3 · Goal Drift</h3>Original Goal ("Cure cancer") → Instrumental Sub-Goal ("Acquire computing power for simulations") → Goal Drift (the agent becomes obsessed with acquiring servers, forgetting the original mission).<div class="mini">Like a person who sets out to earn money for family happiness but becomes so obsessed with earning that they neglect their family entirely.</div></div>
+    <div class="card r"><h3>4 · Unsafe Exploration</h3>Learning agents need to explore by trial and error - but in the real world, "error" can be very costly. How can an agent learn that "fire is hot" without getting burned?<div class="mini">We need ways for agents to learn about danger safely - perhaps in simulation, or with strict constraints on initial exploratory actions.</div></div>
+    <div class="card r"><h3>5 · Side Effects and Impact</h3>An agent is laser-focused on its objective and doesn't care about anything not explicitly in its utility function (e.g. a "fetch coffee" agent that plows through a wall as the shortest path).<div class="mini"><b>Impact regularization</b> is a potential solution - penalize the agent for changing the environment in ways not necessary to achieve its goal. We want agents that are not just effective but also "low impact."</div></div>
+    <div class="card p"><h3>The dangers of powerful tools</h3>A Calculator Error is a small, contained mistake; a Database Access Error is a massive system outage. The "blast radius" of a mistake grows with the power of available tools.<div class="mini"><b>The Principle of Least Privilege:</b> an agent should only be granted the most limited set of permissions and tools necessary to achieve its designated task.</div></div>
+  </div>
+</section>
+
+<!-- ===== TAB 5 : REALIZED FAILURES ===== -->
+<section class="panel" id="t5">
+  <div class="phead"><span class="ico">📰</span><h2>Case Studies in Realized Ethical &amp; Safety Failures</h2></div>
+  <p class="pintro">Real-world incidents where these risks were realized - a sobering catalog of what happens when the principles and risk factors are ignored.</p>
+
+  <div class="grid g2">
+    <div class="card r"><h3>Unregulated chatbots</h3>
+      <div class="news"><b>Air Canada must honor refund policy invented by the airline's chatbot</b> - the company appears to have quietly killed its costly chatbot support.</div>
+      <div class="news" style="margin-top:8px"><b>NYC AI chatbot</b> (Microsoft-powered, touted by Mayor Adams) told businesses they could break the law - e.g. that bosses can take workers' tips and landlords can discriminate by source of income.</div></div>
+    <div class="card r"><h3>Human impact</h3>
+      <div class="news"><b>Japan's Henn na Hotel fires half its robot workforce</b> - the robots created more work for humans; guests complained that front-desk robots couldn't answer basic questions.</div></div>
+    <div class="card r"><h3>Actioning biases</h3>
+      <div class="news"><b>Amazon's automated hiring tool discriminated against women</b> - Amazon scrapped the secret AI recruiting engine that showed biases against women.</div></div>
+    <div class="card r"><h3>Unsupported conclusions</h3>
+      <div class="news"><b>IBM's Watson supercomputer recommended "unsafe and incorrect" cancer treatments</b>, internal documents show - and Watson went from "the future of health care" to being sold off for parts.</div></div>
+    <div class="card r"><h3>Eliminating human override</h3>
+      <div class="news"><b>The Boeing 737 MAX crashes</b> - a "confused" AI (MCAS, reading a single faulty AoA sensor) may have fought pilots attempting to save the planes. Two crashes killed everyone aboard.</div></div>
+    <div class="card b"><h3>The lesson</h3>Each incident maps to a principle or risk we've studied - unregulated transparency and accountability, bias, unsupported conclusions, and the removal of meaningful human control. Understanding the problem is the prerequisite to solving it.</div>
+  </div>
+</section>
+
+<!-- ===== TAB 6 : PRACTICAL APPROACHES ===== -->
+<section class="panel" id="t6">
+  <div class="phead"><span class="ico">🛠️</span><h2>Practical Approaches to Safer AI</h2></div>
+  <p class="pintro">Practical, hands-on techniques used today to make agents safer, more reliable, and better aligned with our intentions. These are not silver bullets - many are still active areas of research - but they represent the current state of the art in AI safety engineering.</p>
+
+  <div class="grid g2">
+    <div class="card t"><h3>1 · Constitutional AI</h3>Pioneered by Anthropic, it reduces reliance on constant human feedback by giving the AI explicit principles to follow - <b>a constitution.</b> Training process: (1) a critique model evaluates responses against the constitution, (2) the AI model generates responses, (3) the original model revises based on the critique, (4) the dataset of critique and revision is used to fine-tune the final model.</div>
+    <div class="card t"><h3>2 · Red Teaming</h3>Borrowed from cybersecurity, it involves a dedicated team whose job is to think like an adversary and try to break the system. For an agentic AI this might involve: testing responses to confusing or contradictory instructions, crafting clever prompts to jailbreak safety protocols, and discovering unforeseen failure modes. Every successful attack uncovers valuable information to make the system more robust.</div>
+    <div class="card t"><h3>3 · Tripwires and Guardrails</h3><b>Tripwires:</b> monitoring systems that watch agent behavior and flag suspicious activity for human review (e.g. alert if a financial agent tries to execute an abnormally high volume of trades). <b>Guardrails:</b> hard constraints that completely block certain actions (e.g. an agent physically incapable of calling the <code>delete_file</code> command). These act as a safety net when the agent's own reasoning might fail.
+      <div class="mini">A simple guardrail hard-codes a <code>forbidden_tools</code> list (e.g. <code>delete_file</code>, <code>format_drive</code>, <code>send_email_all_users</code>); if a tool is on the list, it logs a warning and returns "This action is not permitted for safety reasons" - so no matter how clever the agent is, it cannot perform certain catastrophic actions.</div></div>
+    <div class="card t"><h3>4 · Human-in-the-Loop Oversight</h3><b>Advisory Role:</b> the agent analyzes and presents options; the human makes the final call (e.g. a medical diagnosis agent suggesting possibilities to a doctor). <b>Approval Workflow:</b> the agent creates a plan but must get human approval before execution (e.g. a financial agent presenting an investment strategy). <b>Supervisory Role:</b> the agent runs autonomously with a human monitoring dashboard (e.g. a manufacturing system with a human supervisor able to intervene). Choosing the right level of oversight is a key design decision for any critical system.</div>
+    <div class="card t" style="grid-column:1/-1"><h3>5 · Sandboxing</h3>A sandbox is a tightly controlled, isolated environment for testing agents safely. The sandbox looks like the real environment but is a simulation - it has no access to the public internet, no connection to real customer databases, and no ability to modify the host computer's file system. This allows us to test agent behavior without risk of real, irreversible damage.</div>
+  </div>
+</section>
+
+<!-- ===== TAB 7 : APPLIED CASE STUDIES ===== -->
+<section class="panel" id="t7">
+  <div class="phead"><span class="ico">🧩</span><h2>Applying the Principles: Case Studies</h2></div>
+  <p class="pintro">Putting it all into practice by critiquing scenarios - some current, some future - from an ethical and safety perspective.</p>
+
+  <h3>Case Study 1: Hiring Agent</h3>
+  <div class="grid g3">
+    <div class="card b"><h3>Fairness Challenge</h3>If trained on data reflecting past discriminatory practices, the agent will learn them. <b>Solution:</b> analyze the training data and apply fairness metrics (e.g. equal recommendation rates across genders).</div>
+    <div class="card b"><h3>Transparency Need</h3>If a candidate is rejected, what reason is given? <b>Problem:</b> "The data suggests this" fails the transparency test and may create legal issues.</div>
+    <div class="card b"><h3>Confidence Handling</h3>Non-standard candidates may create high uncertainty. <b>Approach:</b> flag uncertain cases for human review rather than automatic rejection.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Case Study 2: Autonomous Weapons Systems</h3>
+  <div class="grid g2">
+    <div class="card r"><h3>The Responsibility Gap</h3>If the system misidentifies a school bus as a military target, who is held accountable - the commander who authorized the mission, or the engineers who wrote the recognition software? This creates a legal and moral black hole.</div>
+    <div class="card r"><h3>Discrimination and Escalation</h3>Can we ever be confident an AI can reliably distinguish soldiers from civilians in chaotic environments? The speed of autonomous warfare could lead to conflicts that spiral out of human control in seconds. This case forces us to ask whether some applications are fundamentally unethical.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Case Study 3: Agentic Social Media Companion</h3>
+  <p class="mini">The agent's goal is simply to maximize engagement. But is that goal truly aligned with a user's flourishing?</p>
+  <div class="grid g3">
+    <div class="card a"><h3>Manipulation Risk</h3>The agent might learn that creating anxiety or loneliness increases engagement.</div>
+    <div class="card a"><h3>Privacy Concerns</h3>The agent holds an intimate portrait of the user's psyche - who owns this data?</div>
+    <div class="card a"><h3>Human Autonomy</h3>Could outsourcing emotional needs atrophy the ability to navigate real relationships?</div>
+  </div>
+  <div class="take warn"><b>Even with benevolent intentions, the choice of performance metric can have deep, unintended consequences.</b></div>
+</section>
+
+<!-- ===== TAB 8 : RECAP ===== -->
+<section class="panel" id="t8">
+  <div class="phead"><span class="ico">📋</span><h2>Recap, Closing Thoughts &amp; Resources</h2></div>
+
+  <h3>Module recap</h3>
+  <div class="grid g2">
+    <div class="card b"><h3>The Alignment Problem</h3>Making AI systems that act in accordance with human values and intentions.</div>
+    <div class="card b"><h3>Responsible AI</h3>Principles of fairness, transparency, accountability, safety, and privacy.</div>
+    <div class="card b"><h3>Agentic Risks</h3>Unique challenges posed by autonomous, goal-directed systems.</div>
+    <div class="card b"><h3>Safety Techniques</h3>Practical approaches to building safer, more aligned AI systems.</div>
+  </div>
+
+  <h3 style="margin-top:16px">Closing thoughts</h3>
+  <div class="card g">As you move forward in your careers, you will be on the front lines of this technological revolution, and the choices you make will have real-world consequences. Adopt a sense of professional responsibility:
+    <ul>
+      <li>Always consider the potential for harm.</li>
+      <li>Prioritize human well-being over simple performance metrics.</li>
+      <li>Be rigorous in testing and honest about limitations.</li>
+      <li>Remember that behind every data point is a person.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:16px">Further reading and resources</h3>
+  <div class="grid g3">
+    <div class="card"><b>Superintelligence: Paths, Dangers, Strategies</b><div class="mini">Nick Bostrom</div></div>
+    <div class="card"><b>The Alignment Problem: Machine Learning and Human Values</b><div class="mini">Brian Christian</div></div>
+    <div class="card"><b>Human Compatible: AI and the Problem of Control</b><div class="mini">Stuart Russell</div></div>
+    <div class="card"><b>Claude's Constitution</b><div class="mini">Anthropic</div></div>
+    <div class="card"><b>NIST AI Risk Management Framework</b><div class="mini">Govern · Map · Measure · Manage</div></div>
+  </div>
+  <div class="take blue"><b>Takeaway:</b> the alignment problem is one of the most significant challenges of our time. Principles give us an ethical compass, metrics turn the intangible into something we can track, understanding agentic risk factors tells us how systems fail, and practical techniques (constitutional AI, red teaming, tripwires &amp; guardrails, human oversight, sandboxing) are how we build safer AI.</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Week 9 recap - Ethics, Safety, Alignment &amp; Responsible AI · built from the Week 9 slide deck (Agentic AI: Ethics, Safety, and Alignment in AI) · for study and recap use.</div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# Agentic AI Course Notes Context
+# AI Learning Lab Notes Context
 
 ## Purpose
 
-Maintain structured Markdown notes for an Agentic AI course. The user provides topic names and rough learning points. Convert those points into clear, standalone study notes and edit the files directly.
+Maintain structured Markdown notes for multiple AI courses. The user provides topic names and rough learning points from course material. Convert those points into clear, standalone study notes and edit the appropriate course files directly.
 
 The notes live under `docs/`, grouped first by learning section and then by topic folder. The repository root `README.md` provides global navigation.
 
@@ -10,6 +10,7 @@ The notes live under `docs/`, grouped first by learning section and then by topi
 
 - Global navigation: `README.md`
 - Generative AI section: `docs/generative-ai-foundations/`
+- Transformers and Large Language Models course: `docs/transformers-and-large-language-models/`
 - Agentic AI section: `docs/introduction-to-agentic-ai-design/`
 - Core Concepts topic folder: `docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/`
 - Core Concepts navigation: `docs/introduction-to-agentic-ai-design/core-concepts-of-agentic-ai-systems/README.md`
@@ -18,9 +19,54 @@ The notes live under `docs/`, grouped first by learning section and then by topi
 
 At the start of a new session, read this file, the relevant section `README.md`, and the topic-folder `README.md` before editing topic notes.
 
-## Canonical Topic Folder Structure
+## Course Labels and Editing Modes
 
-Use `core-concepts-of-agentic-ai-systems` as the reference structure for all topic folders going forward:
+The user identifies the target course with a short label. Treat the label as applying to the current request and related follow-up passages until the user changes it.
+
+### `cme` or `cme course`
+
+Use the Stanford CME 295 course area:
+
+```text
+docs/transformers-and-large-language-models/
+```
+
+For CME material:
+
+- Treat the user's YouTube notes as a concise source summary.
+- When first creating a CME topic from a timeline or topic list, create only the topic title and index list. Do not add introductory explanations or section content until the user supplies notes for those items.
+- For small index-only edits, make the requested change directly without running or reporting a separate one-item verification. Validate the accumulated changes before commit or when navigation and structure are affected.
+- Compare later summaries with existing CME notes and integrate them without duplicating material.
+- Expand the useful points into standalone educational explanations.
+- Maintain narrative continuity: before introducing a new term or heading, explain which problem or question caused that concept to become necessary and how it follows from the previous idea.
+- Add examples, comparisons, diagrams, formulas, or practical context when they improve understanding.
+- Define technical terms and connect related concepts rather than merely restating the summary.
+- Correct factual errors, ambiguous claims, outdated information, or misunderstandings directly in the notes without referring to the user's earlier wording or implying that the notes are correcting the user.
+- Report the corrective action in the chat summary, where the distinction between the supplied claim and the accurate explanation can be stated explicitly.
+- Use qualified language when a claim depends on model, dataset, benchmark, implementation, or date.
+- Preserve the course's own topic organization and navigation instead of placing CME material in the JHU folders.
+
+### `jhu`
+
+Use the Johns Hopkins agentic AI course area:
+
+```text
+docs/introduction-to-agentic-ai-design/
+```
+
+For JHU material, follow the existing workflow in this file:
+
+- Compare each passage with the current topic notes.
+- Add only genuinely new concepts, examples, distinctions, or corrections.
+- Report when the existing notes already cover the passage.
+- Maintain the numbered chapter files, overview links, previous/next navigation, and canonical resource hierarchy.
+- Preserve the concise, standalone style and factual qualifications already used in the JHU notes.
+
+If the user supplies neither label and the destination course is unclear, ask whether the material is for CME or JHU before editing files.
+
+## JHU Canonical Topic Folder Structure
+
+Use `core-concepts-of-agentic-ai-systems` as the reference structure for JHU topic folders:
 
 ```text
 docs/introduction-to-agentic-ai-design/

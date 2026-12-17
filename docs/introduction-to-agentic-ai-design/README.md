@@ -20,3 +20,9 @@ Planning methods, reasoning strategies, and supporting mechanisms for agentic AI
 - [Upload supporting resources](planning-and-reasoning-mechanisms/resources/README.md)
 - [Add tutorial slides](planning-and-reasoning-mechanisms/resources/tutorial-slides/README.md)
 - [Add practice sets](planning-and-reasoning-mechanisms/resources/practice-set/README.md)
+
+### [Ethics, Safety, Alignment and Responsible AI](Ethics,%20Safety,%20Alignment%20and%20Responsible%20AI/README.md)
+
+Ethical decision-making, alignment, responsible AI, trustworthiness, agentic risks, and AI safety.
+
+- [Open the topic](Ethics,%20Safety,%20Alignment%20and%20Responsible%20AI/README.md)
